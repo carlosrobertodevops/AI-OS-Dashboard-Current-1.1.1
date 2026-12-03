@@ -16,6 +16,12 @@ TOOL_DIRS = {'.git', '.delta', '.claude', '.codegraph', '__pycache__', 'node_mod
              '.ruff_cache', '.cache', 'dist', 'build', '.DS_Store'}
 # Data written after distribution. Never part of the manifest.
 GENERATED_DIRS = {('data', 'user'), ('data', 'sample', 'maps')}
+# Repository-only files. They document the source tree and never ship in the
+# distributed package, so a git checkout must not report them as extra. The
+# paths are anchored at the package root: data/sample/files/CLAUDE.md is real
+# package content and stays covered by the manifest.
+SOURCE_ONLY_FILES = {'AGENTS.md', 'CLAUDE.md'}
+SOURCE_ONLY_DIRS = {('docs',)}
 
 
 def verify() -> int:
@@ -46,6 +52,11 @@ def verify() -> int:
         if any(part in TOOL_DIRS for part in relative.parts[:-1]):
             continue
         if relative.parts[:2] in GENERATED_DIRS:
+            continue
+        # Repository-only content: anchored at the package root.
+        if relative.as_posix() in SOURCE_ONLY_FILES:
+            continue
+        if relative.parts[:1] in SOURCE_ONLY_DIRS:
             continue
         if path.is_file() and path != manifest:
             actual[relative.as_posix()] = path

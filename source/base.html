@@ -13,7 +13,9 @@
 <script src="/static/d3.min.js"></script>
 
 <script src="/static/present.js"></script>
+<script src="/static/i18n.js"></script>
 <link rel="stylesheet" href="/skins/night.css">
+<link rel="stylesheet" href="/skins/day.css" id="daySkin">
 <style>
   [data-state="working"]{--h:#4FA3FF; --h-soft:rgba(79,163,255,.14); --h-glow:rgba(79,163,255,.36)}
   [data-state="attention"]{--h:#E4574B; --h-soft:rgba(228,87,75,.14); --h-glow:rgba(228,87,75,.36)}
@@ -32,6 +34,17 @@
   .bar .dot.h{background:var(--h);box-shadow:0 0 8px var(--h-glow);transition:background .6s}
   .bar .dot.bad{background:var(--bad)}
   .bar .right{display:flex;gap:14px;align-items:center}
+
+  /* language and theme controls */
+  .view-switch{display:flex;align-items:center;gap:8px;margin-left:14px}
+  .view-switch label,.view-switch button{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line2);border-radius:4px;padding:3px 8px;cursor:pointer;color:var(--ink2);font:400 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;line-height:1.4}
+  .view-switch label:hover,.view-switch button:hover{border-color:var(--h);color:var(--ink)}
+  .view-switch select{appearance:none;background:transparent;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0}
+  .view-switch select:focus{outline:none}
+  .view-switch option{background:var(--panel);color:var(--ink);text-transform:none;letter-spacing:normal}
+  .view-switch .vs-ico{font-size:11px;line-height:1;color:var(--mute)}
+  .view-switch button .vs-ico{font-size:13px}
+  .view-switch button[aria-pressed="true"] .vs-ico{color:var(--h)}
 
   /* three columns, separated by hairlines rather than cards */
   .grid{display:grid;grid-template-columns:326px minmax(0,1fr) 336px;align-items:start}
@@ -414,6 +427,10 @@
     </div>
     <div class="right">
       <b id="dataMode">LOADING</b><span><span>data</span> <b id="stData">-</b> · <span>brain</span> <b id="stBrain">-</b></span><button class="layout-reset" id="resetLayout" title="Restore default column widths and graph height">reset layout</button>
+      <div class="view-switch" role="group" aria-label="Language and theme">
+        <label class="vs-langs" title="Language"><span class="vs-ico" aria-hidden="true">文</span><select id="langSelect" aria-label="Language"><option value="pt-BR">pt-BR</option><option value="en-US">en-US</option><option value="es">es</option></select></label>
+        <button class="vs-theme" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle light and dark theme"><span class="vs-ico" id="themeIco" aria-hidden="true">☾</span></button>
+      </div>
     </div>
   </header>
 
@@ -533,10 +550,25 @@
 
 <script>
 let brainTag=null;
+/* ---------- language and theme ----------
+   Language strings live in /static/i18n.js. Missing keys keep the English wording.
+   The day skin overrides night.css variables. Both choices persist in localStorage. */
+let lastP=null;
+const LANG_KEY='cc-lang',THEME_KEY='cc-theme';
+const LANGS=['pt-BR','en-US','es'];
+let LANG='en-US';
+const $=s=>document.querySelector(s);
+function t(key){const table=(window.I18N&&window.I18N[LANG])||{};return table[key]||key}
+function detectLang(){try{const saved=localStorage.getItem(LANG_KEY);if(saved&&LANGS.indexOf(saved)>=0)return saved}catch(e){}const nav=navigator.language||'en-US';if(nav.toLowerCase().startsWith('pt'))return 'pt-BR';if(nav.toLowerCase().startsWith('es'))return 'es';return 'en-US'}
+function applyTheme(theme){const dark=theme!=='light';document.documentElement.setAttribute('data-theme',dark?'dark':'light');const btn=$('#themeToggle'),ico=$('#themeIco');if(btn)btn.setAttribute('aria-pressed',String(!dark));if(ico)ico.textContent=dark?'☾':'☀';const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#0A0A0B':'#F5F3EF');try{localStorage.setItem(THEME_KEY,theme)}catch(e){}const day=$('#daySkin');if(day)day.disabled=dark;try{if(typeof freeBust==='function')freeBust()}catch(e){}try{if(typeof redraw==='function')redraw()}catch(e){}}
+const I18N_STATIC=[['#focusStrip .focus-kicker','YOUR FOCUS'],['.w-today h2 span','Today'],['.w-today .sub','Next 14 days'],['.w-today .zones .k','Gate review'],['.w-deck h2 span','Skills deck'],['.w-pulse h2 span','Activity record'],['.w-needs h2 span','Pipeline backlog'],['.w-routines h2 span','Routines'],['.w-routines .rt thead th:nth-child(1)','time'],['.w-routines .rt thead th:nth-child(2)','routine'],['.w-routines .rt thead th:nth-child(3)','status'],['.foot span:first-child','Local dashboard · data stays on this computer'],['.foot span:last-child','Responsive layout · mobile support is not verified'],['#deckMeta','No runner connected']];
+function applyI18n(){document.documentElement.setAttribute('lang',LANG);for(const [selector,key] of I18N_STATIC){const node=document.querySelector(selector);if(node)node.textContent=t(key)}const mode=$('#dataMode');if(mode&&lastP&&lastP.data_mode){const key=lastP.data_mode==='sample'?'Sample data':lastP.data_mode==='real'?'Real Claude Fable 5.2 Code activity':'Local files';mode.textContent=t(key).toUpperCase()}if(lastP&&typeof renderAll==='function')renderAll(lastP)}
+function setLang(lang){if(LANGS.indexOf(lang)<0)return;LANG=lang;const sel=$('#langSelect');if(sel)sel.value=lang;try{localStorage.setItem(LANG_KEY,lang)}catch(e){}applyI18n()}
+function initLangTheme(){const sel=$('#langSelect');if(sel)sel.addEventListener('change',()=>setLang(sel.value));const btn=$('#themeToggle');if(btn)btn.addEventListener('click',()=>{const dark=document.documentElement.getAttribute('data-theme')!=='light';applyTheme(dark?'light':'dark')});let theme='dark';try{const saved=localStorage.getItem(THEME_KEY);if(saved)theme=saved}catch(e){}applyTheme(theme);setLang(detectLang())}
 window.__boot=function(BR){
   const os=document.getElementById('os');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const $=s=>document.querySelector(s);
+  initLangTheme();
   const toastEl=$('#toast');let toastT;
   function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2600);}
   let cssCache=new Map();
@@ -545,11 +577,13 @@ window.__boot=function(BR){
 
   /* ---------- clocks and calendar boundaries ----------
      Real mode uses Local for every local day and displayed run time. London is a
-     secondary clock only. Presentation mode keeps London as the primary clock. */
+     secondary clock only. Presentation mode keeps London as the primary clock.
+     LOCAL_TZ defaults to America/Maceio; /api/config may override it. */
+  window.LOCAL_TZ=window.LOCAL_TZ||'America/Maceio';
   function fmt(tz,opt){return new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:tz},opt)).format(new Date())}
   function pad(n){return String(n).padStart(2,'0')}
   function batumiParts(instant){
-    const zone=document.documentElement.classList.contains('voice-demo')?'Europe/London':'UTC';
+    const zone=document.documentElement.classList.contains('voice-demo')?'Europe/London':window.LOCAL_TZ;
     const parts=new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(instant);
     return Object.fromEntries(parts.filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
   }
@@ -563,7 +597,7 @@ window.__boot=function(BR){
   }
   function tick(){
     const present=document.documentElement.classList.contains('present')||document.documentElement.classList.contains('voice-demo');
-    const tz=present?'Europe/London':'UTC',label=present?'London':'Local';
+    const tz=present?'Europe/London':window.LOCAL_TZ,label=present?'London':'Local';
     const now=new Date();
     const b=fmt(tz,{hour:'2-digit',minute:'2-digit'});
     const s=fmt(tz,{second:'2-digit'});
@@ -1530,8 +1564,8 @@ window.__boot=function(BR){
   const pd=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
   const dm=iso=>{const d=pd(iso);return d?d2(d.getDate())+'.'+d2(d.getMonth()+1):'-'};
   const wd=iso=>{const d=pd(iso);return d?(WD)[d.getDay()]:''};
-  const hm=iso=>{if(!iso)return '-';const d=new Date(iso);return isNaN(d)?'-':d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:CFG.clocks[0][1]})};
-  const dmhm=iso=>iso?dm(new Date(iso).toLocaleDateString('sv-SE',{timeZone:CFG.clocks[0][1]}))+' '+hm(iso):'-';
+  const hm=iso=>{if(!iso)return '-';const d=new Date(iso);return isNaN(d)?'-':d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:window.LOCAL_TZ})};
+  const dmhm=iso=>iso?dm(new Date(iso).toLocaleDateString('sv-SE',{timeZone:window.LOCAL_TZ}))+' '+hm(iso):'-';
   const ago=(iso,now)=>{if(!iso)return '-';const s=Math.max(0,(now-new Date(iso))/1e3);return s<90?('now'):s<3600?Math.round(s/60)+' min':s<86400?Math.round(s/3600)+' h':Math.round(s/86400)+' d'};
   const agoS=(s,now)=>s==null?'-':ago(new Date(now-s*1e3).toISOString(),now);
   function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y0)/864e5+1)/7)}
@@ -1699,6 +1733,7 @@ window.__boot=function(BR){
   }
   async function loadConfig(){
     if(NET){try{const r=await fetch('/api/config',{cache:'no-store'});if(r.ok)CFG=Object.assign(CFG,await r.json())}catch(e){}}
+    if(CFG.local_tz){window.LOCAL_TZ=CFG.local_tz;try{tick()}catch(e){}}
     /* PRESENT: timestamps (hm/dmhm) read CFG.clocks[0] -- in presentation mode that
        must be London, never Local, without touching dash/config.json itself. */
     if(document.documentElement.classList.contains('present')||document.documentElement.classList.contains('voice-demo')){

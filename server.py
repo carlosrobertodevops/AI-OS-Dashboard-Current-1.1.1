@@ -154,8 +154,14 @@ class Handler(BaseHTTPRequestHandler):
         host = self.headers.get('Host','')
         allowed = {f'127.0.0.1:{self.server.server_port}', f'localhost:{self.server.server_port}'}
         origin = self.headers.get('Origin')
-        return (host in allowed and (origin is None or origin in {'http://' + name for name in allowed})
-                and self.headers.get('Sec-Fetch-Site') != 'cross-site')
+        if host not in allowed: return False
+        if origin is not None and origin not in {'http://' + name for name in allowed}: return False
+        # A top-level navigation from another site is how the user opens the
+        # dashboard, so it must stay allowed. Sub-resources fetched by a foreign
+        # page are still refused.
+        if self.headers.get('Sec-Fetch-Site') == 'cross-site' and self.headers.get('Sec-Fetch-Mode') != 'navigate':
+            return False
+        return True
 
     def do_POST(self) -> None:
         self._json(403, {'error':'Read-only package. No runner or voice service is connected.'})
