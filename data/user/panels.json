@@ -1,0 +1,28 @@
+{
+  "import_only": true,
+  "rendered": "2026-12-03T13:25:10.523452+00:00",
+  "today": {
+    "date": "2026-12-03",
+    "plan": [],
+    "tracker": []
+  },
+  "pulse": null,
+  "actions": {
+    "overdue": [],
+    "due": [],
+    "count_overdue": 0,
+    "count_due": 0,
+    "lanes": {}
+  },
+  "plans": {
+    "from": "2026-12-03",
+    "to": "2026-12-03",
+    "days": []
+  },
+  "mail": {
+    "mail": "not connected",
+    "calendar": "not connected",
+    "scanned": "",
+    "status": "none"
+  }
+}

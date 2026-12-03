@@ -1,0 +1,8 @@
+{
+  "version": "1.1.1",
+  "base": "Released Current source snapshot and packaging toolchain",
+  "base_sha256": "d07baf5b5a127a83036573ccc5a5ff852f2b46d8abacea2dc3e32b1f79261f1e",
+  "layout": "Personal v4 modular settings/workspace, UI-only corrections on 15 October",
+  "data": "Entirely fictional sample fixtures",
+  "status": "Owner review candidate. Not published."
+}

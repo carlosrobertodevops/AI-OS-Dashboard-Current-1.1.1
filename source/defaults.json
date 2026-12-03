@@ -1,0 +1,109 @@
+{
+  "title": 23,
+  "secondary": 17,
+  "body": 100,
+  "left": 20,
+  "right": 20,
+  "height": 490,
+  "phoneHeight": 440,
+  "radius": 85,
+  "orb": 124,
+  "spacing": 20,
+  "focus": true,
+  "status": true,
+  "cards": true,
+  "naturalFeed": false,
+  "voice": false,
+  "voicePlace": "clock",
+  "motion": true,
+  "chat": false,
+  "deckPlace": "below",
+  "routinesPlace": "below",
+  "needsPlace": "right",
+  "layoutVersion": 4,
+  "chatPlace": "voice",
+  "gate": true,
+  "deckStyle": "list",
+  "widgets": {
+    "plans": {
+      "place": "left",
+      "order": 1,
+      "collapsed": false,
+      "height": 300,
+      "visible": true
+    },
+    "prep": {
+      "place": "right",
+      "order": 0,
+      "collapsed": false,
+      "height": null,
+      "visible": true
+    },
+    "waiting": {
+      "place": "right",
+      "order": 1,
+      "collapsed": false,
+      "height": 300,
+      "visible": true
+    },
+    "needs": {
+      "place": "right",
+      "order": 3,
+      "collapsed": false,
+      "height": null,
+      "visible": true
+    },
+    "deck": {
+      "place": "below",
+      "order": 0,
+      "collapsed": false,
+      "height": null,
+      "visible": true,
+      "span": 2
+    },
+    "routines": {
+      "place": "below",
+      "order": 1,
+      "collapsed": false,
+      "height": null,
+      "visible": false,
+      "span": 2
+    },
+    "activity": {
+      "place": "left",
+      "order": 3,
+      "collapsed": true,
+      "height": null,
+      "visible": true
+    },
+    "gate": {
+      "place": "left",
+      "order": 2,
+      "collapsed": false,
+      "height": null,
+      "visible": true
+    },
+    "pulse": {
+      "place": "right",
+      "order": 2,
+      "collapsed": false,
+      "height": null,
+      "visible": true
+    },
+    "today": {
+      "place": "left",
+      "order": 0,
+      "collapsed": false,
+      "height": null,
+      "visible": true
+    }
+  },
+  "pinnedSkills": [
+    "clean-up",
+    "import-notes",
+    "backup-update"
+  ],
+  "focusCollapsed": true,
+  "runHistory": false,
+  "customerLayoutRevision": 3
+}

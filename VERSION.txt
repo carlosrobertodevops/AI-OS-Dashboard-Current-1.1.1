@@ -1,0 +1,2 @@
+AI OS Dashboard Current 1.1.1
+Local sample-first dashboard. Includes manual macOS and Windows Cleanup helpers. No voice, chat or automation runner.

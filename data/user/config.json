@@ -1,0 +1,38 @@
+{
+  "gate_start": "2026-09-01",
+  "gate_end": "2026-11-30",
+  "review": "2026-11-30",
+  "target": "Sample goal",
+  "clocks": [
+    [
+      "Local",
+      "UTC"
+    ],
+    [
+      "London",
+      "Europe/London"
+    ]
+  ],
+  "focus": {
+    "updated": "2026-12-03",
+    "primary": "My workspace",
+    "start": "2026-12-03",
+    "duration": "",
+    "summary": "4 local text files across 2 folders.",
+    "waiting": "No status source connected.",
+    "next": "Search or click a file to open it.",
+    "secondary": "Explore the graph and open a local file.",
+    "completed": [
+      "Local file index created"
+    ],
+    "views": "4 indexed files",
+    "review": "2026-11-30",
+    "note": "Import indexes files only. Add operational data separately.",
+    "progress_label": "Local index ready",
+    "progress_detail": "No automation is connected.",
+    "prep_heading": "Workspace files",
+    "wait_heading": "Status unavailable",
+    "created": "2026-09-29"
+  },
+  "gate_configured": false
+}

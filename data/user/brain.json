@@ -1,0 +1,141 @@
+{
+  "generated": "2026-12-03T13:25:10.523452+00:00",
+  "areas": ["projects", "uncategorized"],
+  "nodes": [
+    {
+      "id": "root",
+      "label": "My workspace",
+      "kind": "root",
+      "layer": "core",
+      "area": null,
+      "path": "/Users/carlosroberto/Workspace/",
+      "note": "Local file index",
+      "deg": 2
+    },
+    {
+      "id": "area:projects",
+      "label": "Projects",
+      "kind": "area",
+      "layer": "core",
+      "area": "projects",
+      "path": "/Users/carlosroberto/Workspace/Projetos/",
+      "note": "Local folder",
+      "deg": 3
+    },
+    {
+      "id": "area:uncategorized",
+      "label": "Uncategorized",
+      "kind": "area",
+      "layer": "core",
+      "area": "uncategorized",
+      "path": "",
+      "note": "Local folder",
+      "deg": 3
+    },
+    {
+      "id": "file:CLAUDE.md",
+      "label": "Claude",
+      "kind": "note",
+      "layer": "memory",
+      "area": "uncategorized",
+      "path": "CLAUDE.md",
+      "note": "Local UTF-8 text. Open to read.",
+      "day": "2026-12-03",
+      "deg": 1
+    },
+    {
+      "id": "file:WORKSPACE.md",
+      "label": "Workspace",
+      "kind": "note",
+      "layer": "memory",
+      "area": "uncategorized",
+      "path": "WORKSPACE.md",
+      "note": "Local UTF-8 text. Open to read.",
+      "day": "2026-12-03",
+      "deg": 1
+    },
+    {
+      "id": "file:projects/launch/README.md",
+      "label": "Readme",
+      "kind": "note",
+      "layer": "memory",
+      "area": "projects",
+      "path": "projects/launch/README.md",
+      "note": "Local UTF-8 text. Open to read.",
+      "day": "2026-12-03",
+      "deg": 1
+    },
+    {
+      "id": "file:projects/launch/brief.md",
+      "label": "Brief",
+      "kind": "note",
+      "layer": "memory",
+      "area": "projects",
+      "path": "projects/launch/brief.md",
+      "note": "Local UTF-8 text. Open to read.",
+      "day": "2026-12-03",
+      "deg": 1
+    }
+  ],
+  "links": [
+    {
+      "s": "root",
+      "t": "area:projects",
+      "k": "area"
+    },
+    {
+      "s": "root",
+      "t": "area:uncategorized",
+      "k": "area"
+    },
+    {
+      "s": "area:uncategorized",
+      "t": "file:CLAUDE.md",
+      "k": "file"
+    },
+    {
+      "s": "area:uncategorized",
+      "t": "file:WORKSPACE.md",
+      "k": "file"
+    },
+    {
+      "s": "area:projects",
+      "t": "file:projects/launch/README.md",
+      "k": "file"
+    },
+    {
+      "s": "area:projects",
+      "t": "file:projects/launch/brief.md",
+      "k": "file"
+    }
+  ],
+  "counts": {
+    "root": 1,
+    "area": 2,
+    "project": 0,
+    "state": 0,
+    "skill": 0,
+    "memory": 0,
+    "note": 4,
+    "handoff": 0,
+    "spec": 0,
+    "plan": 0,
+    "research": 0,
+    "dash": 0,
+    "script": 0,
+    "vault": 0,
+    "routine": 0,
+    "hook": 0,
+    "app": 0,
+    "host": 0,
+    "run": 0
+  },
+  "layers": {
+    "core": 3,
+    "memory": 4,
+    "skills": 0,
+    "routines": 0,
+    "apps": 0,
+    "runs": 0
+  }
+}
