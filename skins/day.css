@@ -1,0 +1,29 @@
+/* Light theme for the AI OS dashboard.
+   Mirrors the variable set in night.css, so every rule in index.html and
+   live.css keeps working unchanged. Applied with <html data-theme="light">. */
+:root[data-theme="light"]{
+    color-scheme:light;
+    --bg:hsl(40 30% 96%); --bg2:#ffffff; --panel:hsl(40 24% 98%); --raise:#ffffff;
+    --line:rgba(24,32,43,.10); --line2:rgba(24,32,43,.20);
+    --ink:hsl(213 30% 16%); --ink2:#41505e; --mute:#6c7c8a;
+    /* state hue: same accent, darkened so it holds on a light page */
+    --h:#D2600F; --h-soft:rgba(210,96,15,.12); --h-glow:rgba(210,96,15,.28);
+    --good:#2E8B5F; --warn:#9A6B0C; --bad:#C0392B;
+    /* area identity for the brain (validated on a light page) */
+    --a-business:#1F6FD0; --a-clients:#A5750F; --a-career:#0E8A70; --a-content:#7A45C4; --a-youtube:#C43C72; --a-personal:#5C8A0A; --a-system:#6B6E75;
+    --apps:#3D6C9E; --routines:#A5750F;
+  }
+
+/* Surfaces that read as raised on a light page. */
+:root[data-theme="light"] body{background:var(--bg);color:var(--ink)}
+:root[data-theme="light"] .os{background:var(--bg)}
+:root[data-theme="light"] .panel,
+:root[data-theme="light"] .w,
+:root[data-theme="light"] .card,
+:root[data-theme="light"] .sk{
+    background:var(--panel);
+    border-color:var(--line);
+    box-shadow:0 1px 2px rgba(24,32,43,.05);
+  }
+:root[data-theme="light"] .bar{background:transparent}
+:root[data-theme="light"] canvas{background:transparent}

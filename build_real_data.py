@@ -21,7 +21,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -61,6 +61,23 @@ def safe_name(text: str) -> str:
 def short(text: str, limit: int = 120) -> str:
     text = re.sub(r'\s+', ' ', (text or '')).strip()
     return text[:limit]
+
+
+def strip_markup(text: str) -> str:
+    """Remove pasted-content blocks and XML-ish tags from prompt text.
+
+    A Claude Fable 5.2 Code prompt often carries the pasted template verbatim
+    (<pasted_content id="..."> ... </pasted_content>). That is noise on a
+    dashboard card, so the block is dropped and only the user's own words
+    survive.
+    """
+    # The closing tag may carry the same id attribute: </pasted_content id="cf11">.
+    text = re.sub(r'<pasted_content\b[^>]*>.*?</pasted_content\b[^>]*>', ' ', text or '', flags=re.S | re.I)
+    text = re.sub(r'</?(?:pasted_content|command-name|command-message|command-args|local-command-\w+)\b[^>]*>',
+                  ' ', text, flags=re.I)
+    text = re.sub(r'<[^>]{1,80}>', ' ', text)
+    text = re.sub(r'\s+', ' ', text).strip()
+    return text
 
 
 # --------------------------------------------------------------------------
@@ -106,6 +123,34 @@ def project_label(name: str) -> str:
     return label.title() if label else 'Workspace'
 
 
+def is_ephemeral_area(label: str) -> bool:
+    """True for throwaway workspace directories: random ids, 'old', numbers.
+
+    Claude Fable 5.2 Code creates a directory per workspace path. Ad-hoc ones
+    (a temp folder, a bare hash, a stray digit) carry no meaning as an area of
+    work, so they are folded into one 'sessions' area instead of becoming
+    twenty-one meaningless rings on the graph.
+    """
+    slug = label.lower().strip()
+    if not slug:
+        return True
+    if slug in {'old', 'new', 'tmp', 'temp', 'test', 'workspace', 'default'}:
+        return True
+    if slug.isdigit():
+        return True
+    if len(slug) >= 16 and re.fullmatch(r'[0-9a-f]+', slug):
+        return True
+    if len(slug) >= 12 and re.fullmatch(r'[0-9a-z]+', slug) and any(c.isdigit() for c in slug) \
+            and any(c.isalpha() for c in slug):
+        # Random-looking mixed alphanumeric id.
+        return True
+    return False
+
+
+def area_for(label: str) -> str:
+    return 'sessions' if is_ephemeral_area(label) else area_key(label)
+
+
 def area_key(label: str) -> str:
     return safe_name(label.lower())
 
@@ -139,7 +184,7 @@ def read_session(path: Path, session: Session) -> None:
                         session.title = title.strip()
                 elif kind == 'user':
                     text = extract_user_text(record)
-                    if text and not text.startswith('<'):
+                    if text and not text.startswith('<') and is_human_prompt(text):
                         session.prompts.append(text)
                 elif kind == 'assistant':
                     collect_assistant(record, session)
@@ -173,13 +218,50 @@ def read_session(path: Path, session: Session) -> None:
         return
 
 
+NOISE_PREFIXES = (
+    'Base directory for this skill',
+    'Caveat: The messages below',
+    'This session is being continued',
+    'Please continue the conversation',
+    'API Error',
+    'You have N weighted tokens left',
+    # Harness bookkeeping, not work: slash commands and local-command notes.
+    'The command below was run directly in Claude Fable 5.2 Code',
+    '<command-name>',
+    '<local-command',
+    'The user opened the file',
+    'This is the transcript of a Claude Fable 5.2 Code session',
+)
+
+
+def is_human_prompt(text: str) -> bool:
+    """Keep only what a person actually typed.
+
+    Transcripts also carry harness noise: skill wrappers, continuation
+    boilerplate and API errors. Those are not work, so they stay out of the
+    graph.
+    """
+    stripped = text.strip()
+    if not stripped:
+        return False
+    if stripped.startswith(NOISE_PREFIXES):
+        return False
+    if len(stripped) < 12:
+        return False
+    # A prompt that opens with the harness caveat and then only repeats it
+    # carries no user intent.
+    if stripped.startswith('The command below was run directly in Claude Fable 5.2 Code'):
+        return False
+    return True
+
+
 def extract_user_text(record: dict) -> str:
     message = record.get('message')
     if not isinstance(message, dict):
         return ''
     content = message.get('content')
     if isinstance(content, str):
-        return content.strip()
+        return strip_markup(content)
     if isinstance(content, list):
         parts = []
         for block in content:
@@ -187,7 +269,7 @@ def extract_user_text(record: dict) -> str:
                 value = block.get('text')
                 if isinstance(value, str):
                     parts.append(value)
-        return '\n'.join(parts).strip()
+        return strip_markup('\n'.join(parts))
     return ''
 
 
@@ -459,10 +541,14 @@ def build_graph(source: Path, zone: ZoneInfo, enricher, limit, max_sessions, max
     labels = []
     for session in sessions:
         label = project_label(session.project_dir)
+        if is_ephemeral_area(label):
+            label = 'Sessions'
         if label not in labels:
             labels.append(label)
     for project_dir, _ in memory_files:
         label = project_label(project_dir)
+        if is_ephemeral_area(label):
+            label = 'Sessions'
         if label not in labels:
             labels.append(label)
 
@@ -483,7 +569,7 @@ def build_graph(source: Path, zone: ZoneInfo, enricher, limit, max_sessions, max
     # Sessions grouped per project: the project is the routine, the session the run.
     by_project = {}
     for session in sessions:
-        by_project.setdefault(project_label(session.project_dir), []).append(session)
+        by_project.setdefault(area_for(project_label(session.project_dir)), []).append(session)
 
     enriched = 0
     for label, group in by_project.items():
@@ -560,7 +646,7 @@ def build_graph(source: Path, zone: ZoneInfo, enricher, limit, max_sessions, max
 
     # Project memory files.
     for project_dir, path in memory_files:
-        area = area_key(project_label(project_dir))
+        area = area_for(project_label(project_dir))
         if area not in areas:
             continue
         memory_id = f'memory:{safe_name(project_dir)}:{safe_name(path.stem)}'
@@ -600,7 +686,6 @@ def build_graph(source: Path, zone: ZoneInfo, enricher, limit, max_sessions, max
         'links': links[:MAX_LINKS],
     }
     return brain, sessions
-
 
 def build_routines(brain, zone: ZoneInfo):
     """Routine rows for the "Today's routines" panel, from real sessions."""
@@ -663,7 +748,7 @@ def build_routines(brain, zone: ZoneInfo):
     }
 
 
-def build_panels(brain, runs_data, zone: ZoneInfo):
+def build_panels(brain, zone: ZoneInfo):
     now = datetime.now(zone)
     today = now.date().isoformat()
     week_from = (now - timedelta(days=now.weekday())).date().isoformat()
@@ -677,16 +762,21 @@ def build_panels(brain, runs_data, zone: ZoneInfo):
     week_sessions = sum(1 for r in runs if (r.get('day') or '') >= week_from)
 
     days = []
+    by_day_runs = defaultdict(list)
+    for run in runs:
+        if run.get('day'):
+            by_day_runs[run['day']].append(run)
     for offset in range(13, -1, -1):
         day = (now - timedelta(days=offset)).date().isoformat()
-        count = by_day.get(day, 0)
-        days.append({
-            'date': day,
-            'items': [{
-                'kind': 'plan',
-                'text': f'{count} session(s)' if count else 'No sessions recorded',
-            }],
-        })
+        day_runs = sorted(by_day_runs.get(day, []), key=lambda r: r.get('ts') or '')
+        if day_runs:
+            items = [{'kind': 'plan', 'text': r['label']} for r in day_runs[:4]]
+            if len(day_runs) > 4:
+                items.append({'kind': 'plan',
+                              'text': f'{len(day_runs) - 4} more session(s)'})
+        else:
+            items = [{'kind': 'plan', 'text': 'No sessions recorded'}]
+        days.append({'date': day, 'items': items})
 
     lanes = dict(Counter(r.get('area') or 'other' for r in runs).most_common(8))
 
@@ -729,14 +819,18 @@ def build_panels(brain, runs_data, zone: ZoneInfo):
         },
         'mail': {'mail': 'not connected', 'calendar': 'not connected',
                  'scanned': '', 'status': 'none'},
-    }, runs_data
+    }
 
 
 def build_config(brain, zone: ZoneInfo):
     now = datetime.now(zone)
     runs = [n for n in brain['nodes'] if n['kind'] == 'run']
-    last_run = max(runs, key=lambda r: r.get('ts') or '') if runs else None
     notes = sum(1 for n in brain['nodes'] if n['kind'] == 'note')
+    skills = sum(1 for n in brain['nodes'] if n['kind'] == 'skill')
+    memories = sum(1 for n in brain['nodes'] if n['kind'] == 'memory')
+    plans = sum(1 for n in brain['nodes'] if n['kind'] == 'plan')
+    last_run = max(runs, key=lambda r: r.get('ts') or '') if runs else None
+
     config = json.loads((BASE / 'data' / 'sample' / 'config.json').read_text(encoding='utf-8'))
     config['gate_start'] = (now - timedelta(days=90)).date().isoformat()
     config['gate_end'] = now.date().isoformat()
@@ -744,27 +838,155 @@ def build_config(brain, zone: ZoneInfo):
     config['target'] = 'Claude Fable 5.2 Code activity'
     config['clocks'] = [['Local', str(zone)], ['London', 'Europe/London']]
     config['local_tz'] = str(zone)
+
+    # The focus strip must read like a real desk: what is on top right now,
+    # what to pick up next, and how much is already indexed.
+    if last_run:
+        start_day = last_run.get('day') or now.date().isoformat()
+        project = (last_run.get('area') or 'sessions').replace('-', ' ').title()
+        primary = last_run['label']
+        summary = last_run.get('note') or f'Session in {project}.'
+        duration_minutes = round((last_run.get('secs') or 0) / 60)
+        duration = f'{duration_minutes} min' if duration_minutes else ''
+        secondary = f'Resume {project}: {short(summary, 90)}'
+        next_label = f'Continue in {project}'
+        next_step = f'Open {project} in the graph and continue the last session.'
+    else:
+        start_day = now.date().isoformat()
+        primary = 'Claude Fable 5.2 Code'
+        summary = 'No session recorded yet.'
+        duration = ''
+        secondary = 'Run a session, then rebuild the dashboard.'
+        next_label = 'Start a session'
+        next_step = 'Run ./refresh_real_data.sh after your next session.'
+
+    completed = [f'{len(runs)} sessions indexed']
+    if brain['areas']:
+        completed.append(f'{len(brain["areas"])} project areas mapped')
+    if skills:
+        completed.append(f'{skills} skills catalogued')
+    if memories:
+        completed.append(f'{memories} memory files linked')
+
     focus = config.setdefault('focus', {})
     focus.update({
         'updated': now.date().isoformat(),
-        'start': now.date().isoformat(),
-        'primary': last_run['label'] if last_run else 'Claude Fable 5.2 Code',
-        'secondary': f'{len(runs)} sessions across {len(brain["areas"])} projects',
-        'next': 'Open the graph and pick a session to read.',
+        'start': start_day,
+        'primary': primary,
+        'secondary': secondary,
+        'next_label': next_label,
+        'summary': summary,
+        'next': next_step,
         'waiting': 'Nothing is blocked.',
         'note': 'Live snapshot of local Claude Fable 5.2 Code activity.',
-        'progress_label': 'Real activity loaded',
-        'progress_detail': f'{len(runs)} sessions, {notes} prompts.',
+        'progress_label': f'{len(runs)} sessions · {len(brain["areas"])} projects',
+        'progress_detail': (f'{notes} prompts, {skills} skills, {plans} plans, '
+                            f'{memories} memory files.'),
         'prep_heading': 'Latest session',
         'wait_heading': 'Nothing blocking',
-        'duration': '',
+        'duration': duration,
         'views': 'Real Claude Fable 5.2 Code data',
-        'completed': ['Local activity indexed'],
+        'completed': completed,
     })
     return config
 
 
 # --------------------------------------------------------------------------
+
+# --------------------------------------------------------------------------
+# MAPS memory map (Card 1 of the free MAPS guide)
+#
+# A short root map (under 60 lines) that holds no facts, only one line per
+# area pointing at a signpost. Each signpost (under 80 lines) carries the six
+# fixed sections in order and points at the real documents. Every fact has
+# exactly one home. The checker (check_memory_map.py) confirms every listed
+# path still exists and every signpost has the six sections in order.
+# --------------------------------------------------------------------------
+
+MAP_SECTIONS = ['Projects', 'State', 'Skills', 'Memory', 'Routines', 'Not here']
+
+
+def build_memory_map(source: Path, areas, sessions, memory_files, catalog, out: Path):
+    """Write the MAPS root map and one signpost per area."""
+    out.mkdir(parents=True, exist_ok=True)
+    areas_dir = out / 'areas'
+    areas_dir.mkdir(parents=True, exist_ok=True)
+
+    by_area = {}
+    for session in sessions:
+        by_area.setdefault(area_for(project_label(session.project_dir)), []).append(session)
+    memory_by_area = {}
+    for project_dir, path in memory_files:
+        memory_by_area.setdefault(area_for(project_label(project_dir)), []).append(path)
+
+    skills, agents, commands = catalog
+    signposts = {}
+    for area in areas:
+        label = area.replace('-', ' ').title()
+        group = by_area.get(area, [])
+        lines = [f'# {label}', '']
+        # Projects
+        lines.append('## Projects')
+        for session in group[:8]:
+            title = session.title or short(session.prompts[0], 50) if session.prompts else session.sid[:8]
+            lines.append(f'- [{short(title, 60)}]({session.path}):')
+        if not group:
+            lines.append('- (no sessions recorded)')
+        lines.append('')
+        # State
+        lines.append('## State')
+        if group:
+            last = max(group, key=lambda s: s.ended or s.started or datetime.min.replace(tzinfo=timezone.utc))
+            stamp = last.ended or last.started
+            lines.append(f'- Last session: {stamp.astimezone(ZoneInfo("America/Maceio")).date().isoformat() if stamp else "unknown"}')
+            lines.append(f'- Sessions recorded: {len(group)}')
+        else:
+            lines.append('- No state recorded yet.')
+        lines.append('')
+        # Skills
+        lines.append('## Skills')
+        for entry in skills[:6]:
+            lines.append(f'- [{entry["name"]}]({source / "skills" / entry["name"] / "SKILL.md"}):')
+        if not skills:
+            lines.append('- (none installed)')
+        lines.append('')
+        # Memory
+        lines.append('## Memory')
+        for path in memory_by_area.get(area, [])[:10]:
+            lines.append(f'- [{path.stem}]({path}):')
+        if not memory_by_area.get(area):
+            lines.append('- (no memory files)')
+        lines.append('')
+        # Routines
+        lines.append('## Routines')
+        if group:
+            lines.append(f'- Sessions are the record of work in this area.')
+        else:
+            lines.append('- (none)')
+        lines.append('')
+        # Not here
+        lines.append('## Not here')
+        lines.append('- Generated from local Claude Fable 5.2 Code activity.')
+
+        text = '\n'.join(lines).rstrip() + '\n'
+        # Keep the signpost under 80 lines, as the guide requires.
+        if text.count('\n') > 79:
+            text = '\n'.join(text.split('\n')[:79]).rstrip() + '\n'
+        target = areas_dir / f'{area}.md'
+        target.write_text(text, encoding='utf-8')
+        signposts[area] = target
+
+    # Root map: one line per area, no facts.
+    root_lines = ['# Memory map', '', 'One signpost per area. Each fact has one home.', '']
+    for area in areas:
+        label = area.replace('-', ' ').title()
+        root_lines.append(f'- [{label}](areas/{area}.md):')
+    if len(root_lines) > 59:
+        root_lines = root_lines[:59]
+    root = out / 'index.md'
+    root.write_text('\n'.join(root_lines).rstrip() + '\n', encoding='utf-8')
+    return root, signposts
+
 
 def write_json(path: Path, payload) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -784,6 +1006,10 @@ def main() -> None:
     parser.add_argument('--tz', default=os.environ.get('AI_OS_TZ', 'America/Maceio'),
                         help='IANA timezone for local days and clock (default America/Maceio)')
     parser.add_argument('--out', type=Path, default=None, help='Output directory override')
+    parser.add_argument('--cache-dir', type=Path, default=None,
+                        help='Enrichment cache directory (default ~/.cache/ai-os-dashboard)')
+    parser.add_argument('--memory-map', type=Path, default=None,
+                        help='Where to write the MAPS memory map (default <out>/maps)')
     parser.add_argument('--enrich', action='store_true',
                         help='Summarize sessions through the Anthropic Messages API')
     parser.add_argument('--model', default='claude-sonnet-5', help='Model used for enrichment')
@@ -810,21 +1036,33 @@ def main() -> None:
 
     enricher = None
     if args.enrich:
-        enricher = Enricher(args.model, BASE / 'data' / '.cache' / 'enrichment',
-                             args.timeout, args.retries)
+        # The cache lives outside the package: any new file inside the package
+        # folder would break the SHA256SUMS verification in setup.py.
+        cache_dir = args.cache_dir.expanduser() if args.cache_dir else \
+            Path.home() / '.cache' / 'ai-os-dashboard' / 'enrichment'
+        enricher = Enricher(args.model, cache_dir, args.timeout, args.retries)
         if not enricher.available():
             print('Enrichment skipped: ANTHROPIC_AUTH_TOKEN is not set.', file=sys.stderr)
 
     brain, sessions = build_graph(source, zone, enricher, args.limit,
                                   args.max_sessions, args.max_bytes)
+    catalog = collect_catalog(source)
+    memory_files = collect_memory_files(source)
     runs_data = build_routines(brain, zone)
-    panels, runs_data = build_panels(brain, runs_data, zone)
+    # Routines ride inside brain.json: the server reads them from there, so the
+    # package folder keeps exactly the three files the front-end expects.
+    brain['runs'] = runs_data
+    panels = build_panels(brain, zone)
     config = build_config(brain, zone)
 
     write_json(out / 'brain.json', brain)
     write_json(out / 'panels.json', panels)
     write_json(out / 'config.json', config)
-    write_json(out / 'routines.json', runs_data)
+
+    map_dir = args.memory_map.expanduser() if args.memory_map else out / 'maps'
+    root_map, signposts = build_memory_map(source, brain['areas'], sessions,
+                                           memory_files, catalog, map_dir.resolve())
+    print(f'Memory map    : {root_map} ({len(signposts)} signposts)')
 
     print(f'Sessions read : {len(sessions)}')
     print(f'Nodes written : {len(brain["nodes"])}  links: {len(brain["links"])}')

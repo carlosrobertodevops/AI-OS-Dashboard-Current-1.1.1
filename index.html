@@ -1,7 +1,8 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>*{box-sizing:border-box}html,body{margin:0;padding:0}img{max-width:100%}</style>
+<style>*{box-sizing:border-box}html,body{margin:0;padding:0}img{max-width:100%}
+</style>
 <title>AI OS Dashboard | Current</title>
 <link rel="stylesheet" href="/static/fonts/fonts.css">
 
@@ -13,7 +14,9 @@
 <script src="/static/d3.min.js"></script>
 
 <script src="/static/present.js"></script>
+<script src="/static/i18n.js"></script>
 <link rel="stylesheet" href="/skins/night.css">
+<link rel="stylesheet" href="/skins/day.css" id="daySkin">
 <style>
   [data-state="working"]{--h:#4FA3FF; --h-soft:rgba(79,163,255,.14); --h-glow:rgba(79,163,255,.36)}
   [data-state="attention"]{--h:#E4574B; --h-soft:rgba(228,87,75,.14); --h-glow:rgba(228,87,75,.36)}
@@ -401,6 +404,16 @@
      -- filming-safe: hides the target line and every money figure in the
      Routines board. Brain/canvas CSS above is untouched. */
   html.present .gatechip,html.present .rt .cost,html.present .money{display:none}
+  /* ---------- language and theme controls ---------- */
+  .view-switch{display:flex;align-items:center;gap:8px;margin-left:14px}
+  .view-switch label,.view-switch button{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line2);border-radius:4px;padding:3px 8px;cursor:pointer;color:var(--ink2);font:400 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;line-height:1.4}
+  .view-switch label:hover,.view-switch button:hover{border-color:var(--h);color:var(--ink)}
+  .view-switch select{appearance:none;background:transparent;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0}
+  .view-switch select:focus{outline:none}
+  .view-switch option{background:var(--panel);color:var(--ink);text-transform:none;letter-spacing:normal}
+  .view-switch .vs-ico{font-size:11px;line-height:1;color:var(--mute)}
+  .view-switch button .vs-ico{font-size:13px}
+  .view-switch button[aria-pressed="true"] .vs-ico{color:var(--h)}
 </style>
 <link rel="stylesheet" href="/skins/live.css"><link rel="stylesheet" href="/skins/orange-core.css">
 
@@ -827,6 +840,10 @@ html.design-settings-open body{padding-right:314px}
     </div>
     <div class="right">
       <b id="dataMode">LOADING</b><span><span>data</span> <b id="stData">-</b> · <span>brain</span> <b id="stBrain">-</b></span><button class="layout-reset" id="resetLayout" title="Restore default column widths and graph height">reset layout</button>
+      <div class="view-switch" role="group" aria-label="Language and theme">
+        <label class="vs-langs" title="Language"><span class="vs-ico" aria-hidden="true">文</span><select id="langSelect" aria-label="Language"><option value="pt-BR">pt-BR</option><option value="en-US">en-US</option><option value="es">es</option></select></label>
+        <button class="vs-theme" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle light and dark theme"><span class="vs-ico" id="themeIco" aria-hidden="true">☾</span></button>
+      </div>
     </div>
   </header>
 
@@ -855,7 +872,7 @@ html.design-settings-open body{padding-right:314px}
       <section class="w w-deck rv" style="--i:.12s">
         <h2><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Skills deck</span><span class="meta" id="deckMeta">No runner connected</span></h2>
         <div class="deck" id="deck"></div>
-        <div class="deck-note">Sample routines are read-only. Connect your own runner separately to enable actions.</div>
+        <div class="deck-note" id="deckNote">Sample routines are read-only. Connect your own runner separately to enable actions.</div>
       </section>
 
       <section class="w w-pulse rv" style="--i:.16s">
@@ -946,15 +963,98 @@ html.design-settings-open body{padding-right:314px}
 
 <script>
 let brainTag=null;
+  /* ---------- language and theme ----------
+     Language: a string table per locale in /static/i18n.js. The table maps the
+     English source text to the translation, so a missing key simply keeps the
+     English wording instead of breaking the panel.
+     Theme: night.css is the base; day.css overrides the same variables under
+     [data-theme="light"]. Both choices are remembered in localStorage. */
+  let lastP=null;   // last rendered panels payload (declared early: applyI18n reads it)
+  const LANG_KEY='cc-lang',THEME_KEY='cc-theme';
+  const LANGS=['pt-BR','en-US','es'];
+  let LANG='en-US';
+  function t(key){const table=(window.I18N&&window.I18N[LANG])||{};return table[key]||key}
+  function detectLang(){
+    try{const saved=localStorage.getItem(LANG_KEY);if(saved&&LANGS.indexOf(saved)>=0)return saved}catch(e){}
+    const nav=(navigator.language||'en-US');
+    if(nav.toLowerCase().startsWith('pt'))return 'pt-BR';
+    if(nav.toLowerCase().startsWith('es'))return 'es';
+    return 'en-US';
+  }
+  function applyTheme(theme){
+    const dark=theme!=='light';
+    document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+    const btn=$('#themeToggle'),ico=$('#themeIco');
+    if(btn)btn.setAttribute('aria-pressed',String(!dark));
+    if(ico)ico.textContent=dark?'☾':'☀';
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.setAttribute('content',dark?'#0A0A0B':'#F5F3EF');
+    try{localStorage.setItem(THEME_KEY,theme)}catch(e){}
+    const day=$('#daySkin');if(day)day.disabled=dark;
+    try{freeBust&&freeBust()}catch(e){}
+    try{redraw()}catch(e){}
+  }
+  /* Translate the static markup and every rendered panel. */
+  const I18N_STATIC=[
+    ['#focusStrip .focus-kicker','YOUR FOCUS'],
+    ['.w-today h2 span','Today'],
+    ['.w-today .sub','Next 14 days'],
+    ['.w-today .zones .k','Gate review'],
+    ['.w-deck h2 span','Skills deck'],
+    ['.w-pulse h2 span','Activity record'],
+    ['.w-needs h2 span','Pipeline backlog'],
+    ['.w-routines h2 span','Routines'],
+    ['.w-routines .rt thead th:nth-child(1)','time'],
+    ['.w-routines .rt thead th:nth-child(2)','routine'],
+    ['.w-routines .rt thead th:nth-child(3)','status'],
+    ['.foot span:first-child','Local dashboard · data stays on this computer'],
+    ['.foot span:last-child','Responsive layout · mobile support is not verified'],
+    ['#deckMeta','No runner connected'],
+  ];
+  function applyI18n(){
+    document.documentElement.setAttribute('lang',LANG);
+    for(const [selector,key] of I18N_STATIC){
+      const node=document.querySelector(selector);if(!node)continue;
+      node.textContent=t(key);
+    }
+    /* Rendered values that come from the data. */
+    const mode=$('#dataMode');
+    if(mode&&lastP&&lastP.data_mode){const key=lastP.data_mode==='sample'?'Sample data':lastP.data_mode==='real'?'Real Claude Fable 5.2 Code activity':'Local files';mode.textContent=t(key).toUpperCase()}
+    if(lastP)renderAll(lastP);
+  }
+  function setLang(lang){
+    if(LANGS.indexOf(lang)<0)return;
+    LANG=lang;
+    const sel=$('#langSelect');if(sel)sel.value=lang;
+    try{localStorage.setItem(LANG_KEY,lang)}catch(e){}
+    applyI18n();
+  }
+  function initLangTheme(){
+    const sel=$('#langSelect');
+    if(sel)sel.addEventListener('change',()=>setLang(sel.value));
+    const btn=$('#themeToggle');
+    if(btn)btn.addEventListener('click',()=>{
+      const dark=document.documentElement.getAttribute('data-theme')!=='light';
+      applyTheme(dark?'light':'dark');
+    });
+    let theme='dark';
+    try{const saved=localStorage.getItem(THEME_KEY);if(saved)theme=saved}catch(e){}
+    applyTheme(theme);
+    setLang(detectLang());
+  }
+
 window.__boot=function(BR){
   const os=document.getElementById('os');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $=s=>document.querySelector(s);
+initLangTheme();
   const toastEl=$('#toast');let toastT;
   function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2600);}
   let cssCache=new Map();
   function cssBust(){cssCache=new Map()}
   function css(v){let c=cssCache.get(v);if(c===undefined){c=getComputedStyle(os).getPropertyValue(v).trim();cssCache.set(v,c)}return c}
+
+
 
   /* ---------- clocks and calendar boundaries ----------
      Real mode uses Local for every local day and displayed run time. London is a
@@ -1969,25 +2069,25 @@ window.__boot=function(BR){
 
   function renderFocus(){
     const f=CFG.focus;if(!f)return;
-    $('#focusCards').innerHTML='<div class="priority first"><span class="rank">01</span><div><small>PRIMARY · START '+esc(dm(f.start))+'</small><strong>'+esc(f.primary)+'</strong><p>'+esc(f.summary)+'</p></div></div><div class="priority"><span class="rank">02</span><div><small>NEXT · EXPLORE</small><strong>Next step</strong><p>'+esc(f.secondary)+'</p></div></div><div class="priority"><span class="rank">✓</span><div><small>PROGRESS · '+esc(dm(f.updated))+'</small><strong>'+esc(f.progress_label||'Published & moving')+'</strong><p>'+esc(f.views)+' · '+esc(f.progress_detail||'LinkedIn teaser posted.')+'</p></div></div>';
-    ($('#prepHeading').querySelector('.design-heading-label')||$('#prepHeading')).textContent=f.prep_heading||'Next preparation session';
-    ($('#waitHeading').querySelector('.design-heading-label')||$('#waitHeading')).textContent=f.wait_heading||'Waiting for an update';
+    $('#focusCards').innerHTML='<div class="priority first"><span class="rank">01</span><div><small>'+t('PRIMARY')+' · '+t('START')+' '+esc(dm(f.start))+'</small><strong>'+esc(f.primary)+'</strong><p>'+esc(f.summary)+'</p></div></div><div class="priority"><span class="rank">02</span><div><small>'+t('NEXT')+' · '+t('EXPLORE')+'</small><strong>'+esc(f.next_label||t('Next step'))+'</strong><p>'+esc(f.secondary)+'</p></div></div><div class="priority"><span class="rank">✓</span><div><small>'+t('PROGRESS')+' · '+esc(dm(f.updated))+'</small><strong>'+esc(f.progress_label||t('Published & moving'))+'</strong><p>'+esc(f.views)+' · '+esc(f.progress_detail||'LinkedIn teaser posted.')+'</p></div></div>';
+    ($('#prepHeading').querySelector('.design-heading-label')||$('#prepHeading')).textContent=t(f.prep_heading||'Next preparation session');
+    ($('#waitHeading').querySelector('.design-heading-label')||$('#waitHeading')).textContent=t(f.wait_heading||'Waiting for an update');
     $('#prepSession').innerHTML='<div class="session-time">'+esc(f.duration)+'</div><p>'+esc(f.next)+'</p>';
     $('#waitingState').innerHTML='<p>'+esc(f.waiting)+'</p><small>'+esc(f.note)+'</small><div class="done-list">'+f.completed.map(x=>'<div><span>✓</span> '+esc(x)+'</div>').join('')+'</div>';
     $('#focusHero').innerHTML='<span class="focus-dot"></span><span>'+esc(f.primary)+' · '+esc(dm(f.start))+' · '+esc(f.duration)+'</span>';
   }
-  function renderBar(P,now){$('#subline').textContent=(P.data_mode==='sample'?'Sample data':'Local files');
+  function renderBar(P,now){$('#subline').textContent=t(P.data_mode==='sample'?'Sample data':P.data_mode==='real'?'Real Claude Fable 5.2 Code activity':'Local files');
     const S=P.system||{},snap=P.snapshot||{};
     const capture=document.documentElement.classList.contains('voice-demo');
     $('#stRunner').textContent=ago(S.runner_last_tick,now);
     $('#stSync').textContent=S.sync_failed?('failed'):agoS(S.sync_age_s,now);
     $('#stSyncDot').classList.toggle('bad',!!S.sync_failed);
     const stale=P.data_mode!=='sample'&&!capture&&(snap.missing||!snap.rendered||(now-new Date(snap.rendered)>36*3600e3));
-    $('#dataMode').textContent=capture?'SAMPLE DATA':(P.data_mode||'live').toUpperCase();
+    $('#dataMode').textContent=capture?'SAMPLE DATA':P.data_mode==='real'?t('Real Claude Fable 5.2 Code activity').toUpperCase():(P.data_mode||'live').toUpperCase();
     $('#dataMode').classList.toggle('stale',stale);
     $('#stData').textContent=capture?'fixture':snap.missing?'unavailable':dmhm(snap.rendered);
-    $('#stBrain').textContent=capture?'fixture':brainStale?('new'):(S.brain_generated?dmhm(S.brain_generated):'-');
-    $('#ftLive').textContent=(P.data_mode||'sample')+' · '+(S.head||'-')+' · '+('served')+' '+hm(now.toISOString());
+    $('#stBrain').textContent=capture?'fixture':brainStale?('new'):(BR.generated?dmhm(BR.generated):S.brain_generated?dmhm(S.brain_generated):'-');
+    $('#ftLive').textContent=(P.data_mode||'sample')+' · '+(S.head||'-')+' · '+t('served')+' '+hm(now.toISOString());
   }
   function renderYear(now){if(CFG.gate_configured===false){$('#year').replaceChildren();$('.ynote').textContent='No gate dates configured.';$('#gateIn').textContent='not configured';$('#gateIn').previousElementSibling.textContent='';return}
     const y=$('#year');const NOW=isoWeek(now),G0=isoWeek(pd(CFG.gate_start)),G1=isoWeek(pd(CFG.gate_end)),REV=isoWeek(pd(CFG.review));let html='';
@@ -1997,7 +2097,7 @@ window.__boot=function(BR){
         html+='<i class="'+c+'" title="week '+w+'"></i>';}
       html+='</span>';}
     y.innerHTML=html;
-    $('.ynote').innerHTML='<b>■</b> '+('this week')+' · ■ '+('90-day window ')+dm(CFG.gate_start)+'–'+dm(CFG.gate_end)+' · □ '+('review ')+dm(CFG.review);
+    $('.ynote').innerHTML='<b>■</b> '+(t('this week'))+' · ■ '+(t('90-day window '))+dm(CFG.gate_start)+'–'+dm(CFG.gate_end)+' · □ '+(t('review '))+dm(CFG.review);
     const g=pd(CFG.review),dd=Math.max(0,Math.ceil((g-now)/864e5));
     $('#gateIn').textContent=dd===0?('today'):('in '+dd+' d');
     $('#gateIn').previousElementSibling.textContent=wd(CFG.review)+' '+dm(CFG.review);
@@ -2009,27 +2109,27 @@ window.__boot=function(BR){
     ((snap.plans||{}).days||[]).forEach(d=>d.items.forEach(it=>items.push({date:d.date,kind:it.kind,text:it.text})));
     if(presentOn()&&window.PRESENT)items.forEach(it=>{it.text=PRESENT.redactRowText(it.text)});
     let html=items.slice(0,12).map(it=>'<li><span class="d">'+wd(it.date)+' '+dm(it.date)+'</span><details class="s"><summary title="'+escA(it.text)+'">'+mdb(it.text)+'</summary><p>'+mdb(it.text)+'</p></details></li>').join('');
-    if(!items.length)html='<li><span class="d">-</span><span class="s">'+(snap.import_only?'Planning is not connected.':'nothing in the 14-day window')+'</span></li>';
+    if(!items.length)html='<li><span class="d">-</span><span class="s">'+(snap.import_only?t('Planning is not connected.'):t('nothing in the 14-day window'))+'</span></li>';
     if(CFG.gate_configured!==false&&pd(CFG.review)>=now)html+='<li class="gate"><span class="d">'+wd(CFG.review)+' '+dm(CFG.review)+'</span><span class="s">'+('90-day gate review')+'<span class="lane">gate</span></span></li>';
     ul.innerHTML=html;
     const M=snap.mail||{};const line=$('.w-today .line');
-    const mt=M.status==='ok'?(M.mail||'-'):M.status==='none'?('not connected'):M.status==='error'?('scan failed'):('unrecognised');
+    const mt=M.status==='ok'?(M.mail||'-'):M.status==='none'?t('not connected'):M.status==='error'?t('scan failed'):t('unrecognised');
     line.innerHTML='<span>'+('mail')+' · <b>'+esc(mt)+'</b></span><span>'+('calendar')+' · <b>'+esc(M.status==='ok'?(M.calendar||'-'):'-')+'</b></span><span class="dim">'+(M.scanned?('scan ')+hm(M.scanned):'')+'</span>';
   }
   function renderPulse(P){
-    const pu=(P.snapshot||{}).pulse;if(!pu){$('.w-pulse .quota').textContent='No activity source connected.';$('.w-pulse .small').textContent='Import creates a file graph only.';$('.w-pulse .note').textContent='Activity records are unavailable.';$('.gatechip').replaceChildren();$('.w-pulse .meta').textContent='unavailable';return}
-    $('.w-pulse .meta').textContent=('week ')+dm(pu.week_from);
+    const pu=(P.snapshot||{}).pulse;if(!pu){$('.w-pulse .quota').textContent=t('No activity source connected.');$('.w-pulse .small').textContent=t('Import creates a file graph only.');$('.w-pulse .note').textContent=t('Activity records are unavailable.');$('.gatechip').replaceChildren();$('.w-pulse .meta').textContent='unavailable';return}
+    $('.w-pulse .meta').textContent=t('week')+' '+dm(pu.week_from);
     if(!pu.last_row||pu.last_row.date<pu.week_from){
-      $('.w-pulse .quota').innerHTML='<div class="small">This week is not fully logged.</div>';
-      $('.w-pulse .small').textContent='Missing activity is not zero activity.';
-      $('.w-pulse .note').textContent='Last tracker entry: '+(pu.last_row?dm(pu.last_row.date):'none')+'. Published milestones are shown above.';
-      $('.gatechip').innerHTML='<span>strategy review</span><b>'+dm(CFG.review)+'</b>';return;
+      $('.w-pulse .quota').innerHTML='<div class="small">'+t('This week is not fully logged.')+'</div>';
+      $('.w-pulse .small').textContent=t('Missing activity is not zero activity.');
+      $('.w-pulse .note').textContent=t('Last tracker entry: ')+(pu.last_row?dm(pu.last_row.date):t('none'))+'. Published milestones are shown above.';
+      $('.gatechip').innerHTML='<span>'+t('strategy review')+'</span><b>'+dm(CFG.review)+'</b>';return;
     }
     $('.w-pulse .quota').innerHTML=Object.entries(pu.quotas).map(([k,[a,b]])=>{const pct=b?Math.min(100,Math.round(100*a/b)):0;
       return '<div class="q"><span class="k">'+esc(k)+'</span><span class="track"><i class="'+(a?'':'zero')+'" style="width:'+pct+'%"></i></span><span class="v">'+esc(a)+' / '+esc(b==null?'-':b)+'</span></div>'}).join('');
     $('.w-pulse .small').innerHTML=Object.entries(pu.counters).map(([k,v])=>esc(k)+' <b>'+esc(v)+'</b>').join(' · ');
     const nb=$('.w-pulse .note');if(pu.last_row){nb.innerHTML='<span class="src">tracker · '+('last row')+' · '+dm(pu.last_row.date)+'</span>'+mdb(pu.last_row.note)}else nb.innerHTML='<span class="src">tracker</span>-';
-    $('.gatechip').innerHTML='<span>'+('target')+'</span><b>'+esc(CFG.target)+'</b><span>'+('90-day gate')+'</span><b>'+dm(CFG.review)+'</b>';
+    $('.gatechip').innerHTML='<span>'+t('target')+'</span><b>'+esc(CFG.target)+'</b><span>'+t('90-day gate')+'</span><b>'+dm(CFG.review)+'</b>';
   }
   function renderNeeds(P){
     const A=(P.snapshot||{}).actions;const w=$('.w-needs');if(P.snapshot?.import_only){w.querySelector('.big .n').textContent='-';w.querySelector('.flag').textContent='No action source connected.';w.querySelector('.leg2').replaceChildren();return}
@@ -2055,7 +2155,7 @@ window.__boot=function(BR){
   }
   function renderDeck(P){
     const tools=[['clean-up','Clean up','Review detached automation · Mac / Windows'],['import-notes','Import & refresh','Index your Markdown/text without changing originals'],['backup-update','Backup & update','Copy user data into a fresh package and keep rollback']];
-    $('#deckMeta').textContent='Manual tools';$('.deck-note').textContent='Open a packaged workflow. No shell commands run from the browser.';
+    $('#deckMeta').textContent=t('Manual tools');$('.deck-note').textContent=t('Open a packaged workflow. No shell commands run from the browser.');
     $('#deck').innerHTML=tools.map(([id,title,description])=>'<div class="sk" data-skill="'+id+'"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM8 9h8M8 13h6"/></svg></div><div class="n">'+title+'</div><div class="m">'+description+'</div><div class="row"><button class="run" aria-label="Open '+title+' guide"><svg viewBox="0 0 24 24"><path d="M8 5l8 7-8 7"/></svg></button><span class="host">manual</span></div><div class="st">Included · open guide</div></div>').join('');
     active=0;setState('idle');
   }
@@ -2090,7 +2190,7 @@ window.__boot=function(BR){
   function renderRoutines(P,now){
     const R=P.runs||{};const rs=(R.routines||[]).slice();
     const fired=rs.filter(r=>r.fired_today).length;
-    const rtm=$('#rtMeta');rtm.textContent=R.registry_error?'registry error · '+R.registry_error:(rs.length?fired+'/'+rs.length+' fired today':'No runner connected');rtm.classList.toggle('bad',!!R.registry_error);
+    const rtm=$('#rtMeta');rtm.textContent=R.registry_error?t('registry error')+' · '+R.registry_error:(rs.length?fired+'/'+rs.length+' '+t('fired today'):t('No runner connected'));rtm.classList.toggle('bad',!!R.registry_error);
     const tod=r=>r.next_fire?hm(r.next_fire):'-';
     const nextName=rs.filter(r=>r.next_fire).sort((a,b)=>a.next_fire<b.next_fire?-1:1)[0];
     rs.sort((a,b)=>(a.manual?1:0)-(b.manual?1:0)||(tod(a)<tod(b)?-1:1));
@@ -2104,9 +2204,8 @@ window.__boot=function(BR){
     seenBoot=true;
     feed.innerHTML=(R.feed||[]).map(f=>'<div><span class="tag'+(f.status==='ok'?'':' bad')+'">'+esc(f.name)+'</span><span>'+esc((presentOn()&&window.PRESENT?PRESENT.redactFeedHead(f.head):f.head)||f.kind+' · '+f.status)+'<span class="cost">'+dmhm(f.ts)+(f.secs?' · '+Math.round(f.secs)+' s':'')+(f.cost?'<span class="money"> · '+money(f.cost)+'</span>':'')+'</span></span></div>').join('');
     const T=R.today||{},Y=R.yesterday||{};const sample=rs.filter(r=>r.model==='sample').length,connected=rs.length-sample;
-    $('.rt-foot').innerHTML='<span>sample <b>'+sample+'</b></span><span>connected <b>'+connected+'</b></span><span>'+('today')+' · <b>'+(T.error||0)+' error · '+(T.ok||0)+' ok<span class="money"> · '+(money(T.cost)||'$0')+'</span></b></span><span>'+('yesterday')+' · <b>'+(Y.error||0)+' error · '+(Y.ok||0)+' ok<span class="money"> · '+(money(Y.cost)||'$0')+'</span></b></span>';
+    $('.rt-foot').innerHTML='<span>'+t('sample')+' <b>'+sample+'</b></span><span>'+t('connected')+' <b>'+connected+'</b></span><span>'+t('today')+' · <b>'+(T.error||0)+' '+t('error')+' · '+(T.ok||0)+' '+t('ok')+'<span class="money"> · '+(money(T.cost)||'$0')+'</span></b></span><span>'+t('yesterday')+' · <b>'+(Y.error||0)+' '+t('error')+' · '+(Y.ok||0)+' '+t('ok')+'<span class="money"> · '+(money(Y.cost)||'$0')+'</span></b></span>';
   }
-  let lastP=null;
   function renderAll(P){const now=new Date(),batumiDay=batumiCalendarDate(now);lastP=P;renderBar(P,now);renderFocus();renderYear(batumiDay);renderToday(P,batumiDay);renderPulse(P);renderNeeds(P);renderDeck(P);renderRoutines(P,now);window.__designPanelData=P;window.dispatchEvent(new CustomEvent('design-panels',{detail:P}))}
   async function refreshPanels(){
     if(!NET)return;
@@ -2415,7 +2514,7 @@ globalThis.__installLayoutDrag=({UI,widgets,zones,config,move,isArranging})=>{
   const plans=document.createElement('section');plans.className='w w-today design-plans';plans.innerHTML='<h2><span class="design-heading-label">Next 14 days</span><span class="meta design-item-count"></span></h2>';
   const plansHome=document.createComment('original next 14 days position'),subHeading=clock.querySelector('.sub');subHeading.before(plansHome);subHeading.hidden=true;
   const next=clock.querySelector('.next'),mail=clock.querySelector('.line');plans.append(next,mail);left.append(plans);
-  const daily=document.createElement('div');daily.className='design-daily-progress';daily.innerHTML='<div><span>Today’s routines</span><b></b></div><div class="track"><i></i></div>';clock.append(daily);
+  const daily=document.createElement('div');daily.className='design-daily-progress';daily.innerHTML='<div><span>'+t('Today’s routines')+'</span><b></b></div><div class="track"><i></i></div>';clock.append(daily);
   const needsLink=document.createElement('button');needsLink.className='design-needs-link';needsLink.hidden=true;needsLink.onclick=()=>{updateWidget('needs',{visible:true,collapsed:false});$('.w-needs').scrollIntoView({behavior:'smooth',block:'center'})};right.append(needsLink);
   const arrangeButton=document.createElement('button');arrangeButton.id='designArrange';arrangeButton.textContent='Arrange';arrangeButton.setAttribute('aria-pressed','false');$('#designOpen').before(arrangeButton);
   arrangeButton.onclick=()=>{cancelLayoutDrag();arranging=!arranging;moveMenu.hidden=true;root.classList.toggle('design-arranging',arranging);arrangeButton.setAttribute('aria-pressed',String(arranging));arrangeButton.textContent=arranging?'Done':'Arrange';UI.notify(arranging?'Drag panel grips, or click a grip to choose a destination. Resize text with the bottom handle.':'Layout saved in this browser.')};
@@ -2502,12 +2601,12 @@ globalThis.__installLayoutDrag=({UI,widgets,zones,config,move,isArranging})=>{
   function meter(track,value,total,label,available=true){const pct=total?Math.min(100,Math.max(0,100*value/total)):0;track.querySelector('i').style.width=available?pct+'%':'0%';track.setAttribute('role','progressbar');track.setAttribute('aria-label',label);track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax',String(total||100));if(available)track.setAttribute('aria-valuenow',String(value));else track.removeAttribute('aria-valuenow');track.setAttribute('aria-valuetext',available?value+' of '+total:'Awaiting current entries');}
   const onPanels=e=>{
     const P=e.detail,pu=P.snapshot?.pulse,rs=P.runs?.routines||[],fired=rs.filter(r=>r.fired_today).length;
-    daily.querySelector('b').textContent=rs.length?fired+' / '+rs.length:'Not connected';meter(daily.querySelector('.track'),fired,rs.length,'Today’s routines fired');meter(routineMeter,fired,rs.length,'Today’s routines fired');
-    const bars=pulse.querySelector('.design-pulse-bars');bars.replaceChildren();pulse.querySelector('.design-pulse-week').textContent=pu?.week_from?'week '+pu.week_from.slice(5).split('-').reverse().join('.'):'No snapshot';
+    daily.querySelector('b').textContent=rs.length?fired+' / '+rs.length:t('Not connected');meter(daily.querySelector('.track'),fired,rs.length,t('Today’s routines fired'));meter(routineMeter,fired,rs.length,t('Today’s routines fired'));
+    const bars=pulse.querySelector('.design-pulse-bars');bars.replaceChildren();pulse.querySelector('.design-pulse-week').textContent=pu?.week_from?t('week')+' '+pu.week_from.slice(5).split('-').reverse().join('.'):t('No snapshot');
     const available=!!(pu?.last_row&&pu.last_row.date>=pu.week_from),labels={invites:'Invites',posts:'Posts',apps:'Applications',video:'Video'};
     for(const [key,pair] of Object.entries(pu?.quotas||{})){const [value,total]=pair,row=document.createElement('div');row.className='q'+(available?'':' design-metric-unknown');const name=document.createElement('span');name.className='k';name.textContent=labels[key]||key;const track=document.createElement('span');track.className='track';track.innerHTML='<i></i>';meter(track,value,total,name.textContent,available);const count=document.createElement('span');count.className='v';count.textContent=(available?value:'—')+' / '+(total??'—');row.append(name,track,count);bars.append(row)}
-    pulse.querySelector('.design-pulse-note').textContent=available?'Logged activity against weekly targets.':pu?'Awaiting this week’s entries. Last entry '+(pu.last_row?.date||'unavailable')+'.':'Tracker snapshot unavailable.';
-    if(!pu)bars.textContent='Connect your activity tracker to show progress.';
+    pulse.querySelector('.design-pulse-note').textContent=available?t('Logged activity against weekly targets.'):pu?t('Awaiting this week’s entries. Last entry ')+(pu.last_row?.date||t('unavailable'))+'.':t('Tracker snapshot unavailable.');
+    if(!pu)bars.textContent=t('Connect your activity tracker to show progress.');
     scheduleRefresh();
   };
   window.addEventListener('design-panels',onPanels);if(window.__designPanelData)onPanels({detail:window.__designPanelData});

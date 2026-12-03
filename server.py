@@ -31,7 +31,9 @@ def local_zone() -> ZoneInfo:
 STATIC = {'/': 'index.html', '/index.html': 'index.html',
           '/skins/night.css': 'skins/night.css', '/skins/live.css': 'skins/live.css',
           '/skins/orange-core.css': 'skins/orange-core.css',
+          '/skins/day.css': 'skins/day.css',
           '/static/d3.min.js': 'static/d3.min.js', '/static/present.js': 'static/present.js',
+          '/static/i18n.js': 'static/i18n.js',
           '/static/icon.svg': 'static/icon.svg', '/static/apple-touch-icon.png': 'static/apple-touch-icon.png'}
 for font in ('fonts.css','Manrope.ttf','JetBrainsMono.ttf','BarlowCondensed-Medium.ttf','BarlowCondensed-SemiBold.ttf'):
     STATIC['/static/fonts/'+font] = 'static/fonts/'+font
@@ -190,7 +192,9 @@ class Handler(BaseHTTPRequestHandler):
             clocks = [list(c) for c in clocks if isinstance(c,list) and len(c)==2] if isinstance(clocks,list) else []
             # Drop any pre-existing local entry, then put the workspace zone first:
             # clocks[0] drives every local day, clock and run time in the UI.
-            clocks = [c for c in clocks if c[1] != str(zone)]
+            # Drop any earlier local entry (whatever zone it carried) so
+            # clocks[0] is the only Local clock and drives every local date.
+            clocks = [c for c in clocks if c[1] != str(zone) and c[0] != 'Local']
             clocks.insert(0, ['Local', str(zone)])
             config['clocks'] = clocks
             config['local_tz'] = str(zone)
@@ -213,12 +217,19 @@ class Handler(BaseHTTPRequestHandler):
             try: snapshot = read_json(self.server.data_dir/'panels.json')
             except (OSError,ValueError): snapshot = {'missing':True}
             routines = []
-            # routines.json is written by build_real_data.py from real local
-            # activity. When it is absent, fall back to the sample roster.
-            try: generated = read_json(self.server.data_dir/'routines.json')
-            except (OSError,ValueError): generated = None
-            if isinstance(generated,dict) and isinstance(generated.get('routines'),list):
-                routines = generated['routines']
+            # build_real_data.py embeds the real routine roster inside
+            # brain.json ("runs"). When it is absent, fall back to the sample.
+            generated = None
+            data_mode = 'sample' if self.server.data_dir.name == 'sample' else 'local'
+            try:
+                brain_data = read_json(self.server.data_dir/'brain.json')
+                if isinstance(brain_data.get('runs'),dict):
+                    generated = brain_data['runs']
+                    # Real local activity, not the fictional sample.
+                    data_mode = 'real'
+            except (OSError,ValueError): pass
+            if generated:
+                routines = generated.get('routines') or []
                 feed = generated.get('feed') or []
                 today = generated.get('today') or {}
                 yesterday = generated.get('yesterday') or {}
@@ -230,7 +241,7 @@ class Handler(BaseHTTPRequestHandler):
                         {'name':name,'enabled':True,'manual_trigger':True,'state':'idle','host':'local','model':'sample','effort':'','manual':True,'fired_today':False,'next_fire':None,'last':None}
                         for name in ('weekly-review','organize-notes','draft-outline','check-links','index-files','archive-review')
                     ]
-            self._json(200, {'snapshot':snapshot,'data_mode':'sample' if self.server.data_dir.name=='sample' else 'local',
+            self._json(200, {'snapshot':snapshot,'data_mode':data_mode,
                              'runs':{'routines':routines,'feed':feed,'today':today,'yesterday':yesterday,'registry_error':registry_error},
                              'system':{'runner_last_tick':None,'sync_age_s':None,'sync_failed':False,'brain_generated':None,'head':'local'}})
             return

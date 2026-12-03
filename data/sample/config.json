@@ -1,12 +1,12 @@
 {
-  "gate_start": "2026-09-01",
-  "gate_end": "2026-11-30",
-  "review": "2026-11-30",
-  "target": "Sample goal",
+  "gate_start": "2026-09-04",
+  "gate_end": "2026-12-03",
+  "review": "2026-12-17",
+  "target": "Claude Fable 5.2 Code activity",
   "clocks": [
     [
       "Local",
-      "UTC"
+      "America/Maceio"
     ],
     [
       "London",
@@ -14,24 +14,29 @@
     ]
   ],
   "focus": {
-    "updated": "2026-10-15",
-    "primary": "Prepare a project outline",
-    "start": "2026-10-15",
-    "duration": "30 min",
-    "summary": "Explore the dashboard with fictional files.",
-    "waiting": "Waiting for feedback on the fictional project brief.",
-    "next": "Collect the useful notes. Draft an outline and choose the next review.",
-    "secondary": "Try all six views and search.",
+    "updated": "2026-12-03",
+    "primary": "AI OS Dashboard",
+    "start": "2026-12-03",
+    "duration": "48 min",
+    "summary": "Faça essa instalação no Projeto atual",
+    "waiting": "Nothing is blocked.",
+    "next": "Open Sessions in the graph and continue the last session.",
+    "secondary": "Resume Sessions: Faça essa instalação no Projeto atual",
     "completed": [
-      "Sample package prepared"
+      "64 sessions indexed",
+      "14 project areas mapped",
+      "115 skills catalogued",
+      "242 memory files linked"
     ],
-    "views": "Sample data",
+    "views": "Real Claude Fable 5.2 Code data",
     "review": "2026-11-30",
-    "note": "Sample status. No external service is connected.",
-    "progress_label": "Sample ready",
-    "progress_detail": "Local files only.",
-    "prep_heading": "Next preparation session",
-    "wait_heading": "Waiting for an update",
-    "created": "2026-09-29"
-  }
+    "note": "Live snapshot of local Claude Fable 5.2 Code activity.",
+    "progress_label": "64 sessions · 14 projects",
+    "progress_detail": "223 prompts, 115 skills, 18 plans, 242 memory files.",
+    "prep_heading": "Latest session",
+    "wait_heading": "Nothing blocking",
+    "created": "2026-09-29",
+    "next_label": "Continue in Sessions"
+  },
+  "local_tz": "America/Maceio"
 }

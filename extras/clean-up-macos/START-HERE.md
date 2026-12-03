@@ -23,4 +23,4 @@ Run as your ordinary user without sudo. Only that user's candidates are selected
 
 macOS only. Some report fields are specific to Apple Silicon and tracked development apps. Unknown metrics or a high swap reading do not prove a problem. No daily job is installed. All release QA uses mocked process/kill commands; no real process cleanup was run during package preparation.
 
-For agent-assisted use, ask the local agent to read the included SKILL.md. Optional project installation: copy this entire folder to `.agents/skills/ai-os-clean-up-macos/` for Codex or `.claude/skills/ai-os-clean-up-macos/` for Claude Code. This is optional; the Terminal commands work directly from the extracted folder.
+For agent-assisted use, ask the local agent to read the included SKILL.md. Optional project installation: copy this entire folder to `.agents/skills/ai-os-clean-up-macos/` for or `.claude/skills/ai-os-clean-up-macos/` for Claude Code. This is optional; the Terminal commands work directly from the extracted folder.

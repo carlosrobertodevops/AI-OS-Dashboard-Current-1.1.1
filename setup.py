@@ -9,6 +9,13 @@ import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
+# Folders that belong to a tool, not to the package. A git working tree, a
+# delta cache or an editor folder inside the package is not a modified file.
+TOOL_DIRS = {'.git', '.delta', '.claude', '.codegraph', '__pycache__', 'node_modules',
+             '.venv', 'venv', '.idea', '.vscode', '.pytest_cache', '.mypy_cache',
+             '.ruff_cache', '.cache', 'dist', 'build', '.DS_Store'}
+# Data written after distribution. Never part of the manifest.
+GENERATED_DIRS = {('data', 'user'), ('data', 'sample', 'maps')}
 
 
 def verify() -> int:
@@ -34,8 +41,13 @@ def verify() -> int:
         if path.is_file() and (path.name == '.DS_Store' or
                                (path.parent.name == '__pycache__' and path.suffix == '.pyc')):
             continue
-        if path.is_file() and path != manifest and relative.parts[:2] != ('data', 'user'):
-            # Imported user data is generated after distribution and is never in the manifest.
+        # Tool metadata and generated data are not package content: a git
+        # working tree or a delta cache inside the folder is not a tampered file.
+        if any(part in TOOL_DIRS for part in relative.parts[:-1]):
+            continue
+        if relative.parts[:2] in GENERATED_DIRS:
+            continue
+        if path.is_file() and path != manifest:
             actual[relative.as_posix()] = path
     if set(expected) != set(actual):
         missing = set(expected) - set(actual)

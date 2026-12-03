@@ -1,6 +1,6 @@
 # Prompt for a local coding agent
 
-Paste everything below into Claude Code or Codex running on your own computer. Replace the bracketed path first. Give the agent file access when prompted. This prompt does not work in a remote chat that cannot read your files.
+Paste everything below into Claude Code or running on your own computer. Replace the bracketed path first. Give the agent file access when prompted. This prompt does not work in a remote chat that cannot read your files.
 
 ```text
 I downloaded the AI OS Dashboard package. My ZIP or extracted dashboard folder is:

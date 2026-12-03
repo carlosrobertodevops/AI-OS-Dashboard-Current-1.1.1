@@ -1,115 +1,289 @@
 {
-  "rendered": "2026-10-15T08:00:00Z",
+  "rendered": "2026-12-03T18:07:23.031599+00:00",
   "today": {
-    "date": "2026-09-29",
-    "plan": [],
+    "date": "2026-12-03",
+    "plan": [
+      {
+        "kind": "plan",
+        "text": "AI OS Dashboard"
+      }
+    ],
     "tracker": []
   },
   "pulse": {
-    "week_from": "2026-10-12",
+    "week_from": "2026-11-30",
     "quotas": {
-      "projects": [
-        1,
-        2
+      "sessions": [
+        17,
+        null
       ],
-      "reviews": [
-        2,
-        3
+      "projects": [
+        14,
+        null
       ]
     },
     "counters": {
-      "notes": 4,
-      "reviews": 2
+      "sessions": 64,
+      "notes": 223,
+      "skills": 115,
+      "cost_usd": 14271.4841
     },
-    "quotas_line": "Sample goals",
+    "quotas_line": "Real activity from this machine",
     "last_row": {
-      "date": "2026-10-15",
-      "note": "Fictional weekly progress."
+      "date": "2026-12-03",
+      "note": "AI OS Dashboard"
     }
   },
   "actions": {
-    "overdue": [
-      {
-        "date": "2026-09-28",
-        "who": "Sample project",
-        "lane": "studio",
-        "action": "Review a draft",
-        "note": "Fictional item",
-        "age_days": 1
-      }
-    ],
+    "overdue": [],
     "due": [],
-    "count_overdue": 1,
+    "count_overdue": 0,
     "count_due": 0,
     "lanes": {
-      "studio": 1,
-      "learning": 0
+      "chegii": 29,
+      "prod": 18,
+      "sessions": 8,
+      "carlosroberto": 5,
+      "fullstack": 2,
+      "carlosrobertophd": 1,
+      "picoclaw": 1
     }
   },
   "plans": {
-    "from": "2026-09-29",
-    "to": "2026-10-12",
+    "from": "2026-11-20",
+    "to": "2026-12-03",
     "days": [
       {
-        "date": "2026-10-16",
+        "date": "2026-11-20",
         "items": [
           {
             "kind": "plan",
-            "text": "Review the project outline"
+            "text": "fix-starship-bun-timeout"
           }
         ]
       },
       {
-        "date": "2026-10-17",
+        "date": "2026-11-21",
         "items": [
           {
             "kind": "plan",
-            "text": "Organize reference notes"
+            "text": "zed-eslint-claude-avello-setup"
+          },
+          {
+            "kind": "plan",
+            "text": "GitHub CVE remediation factory"
+          },
+          {
+            "kind": "plan",
+            "text": "Projeto SICORC"
+          },
+          {
+            "kind": "plan",
+            "text": "CVE Remediation Factory"
+          },
+          {
+            "kind": "plan",
+            "text": "2 more session(s)"
           }
         ]
       },
       {
-        "date": "2026-10-18",
+        "date": "2026-11-22",
         "items": [
           {
             "kind": "plan",
-            "text": "Prepare a working draft"
+            "text": "Login Local/Dev e Resend"
+          },
+          {
+            "kind": "plan",
+            "text": "corrigir-guia-openhands-macos"
+          },
+          {
+            "kind": "plan",
+            "text": "Excalidraw diagram JSON"
+          },
+          {
+            "kind": "plan",
+            "text": "Refatoramento do projeto"
+          },
+          {
+            "kind": "plan",
+            "text": "2 more session(s)"
           }
         ]
       },
       {
-        "date": "2026-10-19",
+        "date": "2026-11-23",
         "items": [
           {
             "kind": "plan",
-            "text": "Check the open questions"
+            "text": "Avello API no App Delta"
+          },
+          {
+            "kind": "plan",
+            "text": "LLM em uso"
           }
         ]
       },
       {
-        "date": "2026-10-20",
+        "date": "2026-11-24",
         "items": [
           {
             "kind": "plan",
-            "text": "Review the weekly plan"
+            "text": "No sessions recorded"
           }
         ]
       },
       {
-        "date": "2026-10-21",
+        "date": "2026-11-25",
         "items": [
           {
             "kind": "plan",
-            "text": "Collect feedback"
+            "text": "Landing page Carlos Roberto"
           }
         ]
       },
       {
-        "date": "2026-10-22",
+        "date": "2026-11-26",
         "items": [
           {
             "kind": "plan",
-            "text": "Choose the next step"
+            "text": "Diálogo Editar Membros"
+          },
+          {
+            "kind": "plan",
+            "text": "Editar Membros na VM"
+          },
+          {
+            "kind": "plan",
+            "text": "Editar Membros no Easypanel"
+          },
+          {
+            "kind": "plan",
+            "text": "Abas do diálogo de membros"
+          },
+          {
+            "kind": "plan",
+            "text": "6 more session(s)"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-27",
+        "items": [
+          {
+            "kind": "plan",
+            "text": "Erro Roboto no Turbopack"
+          },
+          {
+            "kind": "plan",
+            "text": "Gates de lint e typecheck"
+          },
+          {
+            "kind": "plan",
+            "text": "Diálogo de mensagens"
+          },
+          {
+            "kind": "plan",
+            "text": "Aba perfil de membros"
+          },
+          {
+            "kind": "plan",
+            "text": "5 more session(s)"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-28",
+        "items": [
+          {
+            "kind": "plan",
+            "text": "No sessions recorded"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-29",
+        "items": [
+          {
+            "kind": "plan",
+            "text": "Handy acessibilidade do macOS"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-30",
+        "items": [
+          {
+            "kind": "plan",
+            "text": "The command below was run directly in Claude Code, not sent"
+          },
+          {
+            "kind": "plan",
+            "text": "The command below was run directly in Claude Code, not sent"
+          },
+          {
+            "kind": "plan",
+            "text": "Limpeza Docker nos pipelines"
+          },
+          {
+            "kind": "plan",
+            "text": "Correção"
+          },
+          {
+            "kind": "plan",
+            "text": "1 more session(s)"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-01",
+        "items": [
+          {
+            "kind": "plan",
+            "text": "Vínculo de endereços por membro"
+          },
+          {
+            "kind": "plan",
+            "text": "Problemas de endereços por membro"
+          },
+          {
+            "kind": "plan",
+            "text": "Configuração Claude Fable 5.2 Code do Delta"
+          },
+          {
+            "kind": "plan",
+            "text": "Build_web no GitLab CI"
+          },
+          {
+            "kind": "plan",
+            "text": "4 more session(s)"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "items": [
+          {
+            "kind": "plan",
+            "text": "The command below was run directly in Claude Code, not sent"
+          },
+          {
+            "kind": "plan",
+            "text": "install-claude-mem-plugin"
+          },
+          {
+            "kind": "plan",
+            "text": "stop-agent-view"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-03",
+        "items": [
+          {
+            "kind": "plan",
+            "text": "AI OS Dashboard"
           }
         ]
       }
