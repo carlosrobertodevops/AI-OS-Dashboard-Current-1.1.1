@@ -1,18 +1,15 @@
 # Sessions
 
 ## Projects
-- [AI OS Dashboard](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-ai-os-maps-AI-OS-Dashboard-Current-1-1-1/d51ab787-969a-4947-8823-9d6d66472e15.jsonl):
-- [Configuração Claude Fable 5.2 Code do Delta](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Library-Application-Support-delta-acp-scratch-ksQQzN4o-UfmQWq1CDnKmvIk7JLOAAylxJIBxBD5U-Dh25BAF7bOCsJ4J2Pk/78bfb0bd-7386-4cd2-91af-8eacbbe11076.jsonl):
-- [Redirect de sessão para login](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod--delta-worktrees-f9abhr2ve50t-sicorc-chegii-2/7336942c-b210-4261-9ae6-6d91af60e261.jsonl):
-- [CVE Remediation Factory](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-project-c4ce5efcc5514df383e51666ca968ec1/381ccac4-f3a7-46d9-aa56-86934c691be4.jsonl):
-- [CVE Remediation Factory](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-project-f5c6dbc0eaf04a6da3273d711c79ce68/c87a3e72-9ab2-4da6-ab78-010e9f6adf7b.jsonl):
-- [GitHub CVE remediation factory](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-project-b80b4304dae84370966ab5a70d00abc9/23c45b51-459b-4dfe-bf68-7eaf37ed4dc9.jsonl):
-- [reset-git-branch-to-commit](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-old/b09852d4-5732-4d82-8a18-a783a7d66ad2.jsonl):
-- [reset-branch-to-commit](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-old/bf3c8fb6-b9fa-4ba3-9a9d-eebbe858c97e.jsonl):
+- [Padrão CLAUDE.md](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Library-Application-Support-Delta-acp-scratch-ksQQjKJiKdKTSECb6edzifOAHpLOAA0wx5IBxBCfpvoCIDlM2rrSjnwOhbQL/71aebf7d-c1c1-4163-a361-903962a3bbb9.jsonl):
+- [Cor e tema do Zed Preview](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Library-Application-Support-Delta-acp-scratch-ksQQ6ol4VB-gQa6OwnWMMCFsgJLOAAUe7JIBxBCfpvoCIDlM2rrSjnwOhbQL/5e4e0762-3c86-4009-8ada-87f1c23ee0f0.jsonl):
+- [Corrupção do state.db do Hermes](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Library-Application-Support-Delta-acp-scratch-ksQQ0CYr9qmiS4O2mWa5-ywfhpLOAAL3IpIBxBCfpvoCIDlM2rrSjnwOhbQL/a6685a6a-34bd-441a-ad53-be1c74a45869.jsonl):
+- [IA usada](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Library-Application-Support-Delta-acp-scratch-ksQQGe0I7qPdTt-Ylj1yJHNZdJIUkgHEEJ-m-gIgOUzautKOfA6FtAs/ffda4147-0cfb-4b3b-bf36-369cb73b68aa.jsonl):
+- [Use a ferramenta Task para delegar ao subagente @p](/Users/carlosroberto/.claude/projects/-private-tmp/40bf813d-cfef-40b2-b76b-aa4b5d135996.jsonl):
 
 ## State
-- Last session: 2026-12-03
-- Sessions recorded: 8
+- Last session: 2026-12-02
+- Sessions recorded: 5
 
 ## Skills
 - [autoplan](/Users/carlosroberto/.claude/skills/autoplan/SKILL.md):
@@ -23,10 +20,8 @@
 - [canary](/Users/carlosroberto/.claude/skills/canary/SKILL.md):
 
 ## Memory
-- [MEMORY](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Library-Application-Support-delta-acp-scratch-ksQQzN4o-UfmQWq1CDnKmvIk7JLOAAylxJIBxBD5U-Dh25BAF7bOCsJ4J2Pk/memory/MEMORY.md):
-- [claude-code-sources](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Library-Application-Support-delta-acp-scratch-ksQQzN4o-UfmQWq1CDnKmvIk7JLOAAylxJIBxBD5U-Dh25BAF7bOCsJ4J2Pk/memory/claude-code-sources.md):
-- [MEMORY](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace/memory/MEMORY.md):
-- [openclaw-docker-compose-2026-09-25](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace/memory/openclaw-docker-compose-2026-09-25.md):
+- [MEMORY](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Library-Application-Support-Delta-acp-scratch-ksQQjKJiKdKTSECb6edzifOAHpLOAA0wx5IBxBCfpvoCIDlM2rrSjnwOhbQL/memory/MEMORY.md):
+- [padrao-claude-code](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Library-Application-Support-Delta-acp-scratch-ksQQjKJiKdKTSECb6edzifOAHpLOAA0wx5IBxBCfpvoCIDlM2rrSjnwOhbQL/memory/padrao-claude-code.md):
 
 ## Routines
 - Sessions are the record of work in this area.

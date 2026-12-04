@@ -15,16 +15,16 @@
 - [canary](/Users/carlosroberto/.claude/skills/canary/SKILL.md):
 
 ## Memory
-- [MEMORY](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-openclaw/memory/MEMORY.md):
-- [firewall-mcp-config](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-openclaw/memory/firewall-mcp-config.md):
-- [mcp-ssh-key-gotcha](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-openclaw/memory/mcp-ssh-key-gotcha.md):
-- [openclaw-2026-09-24-hardening](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-openclaw/memory/openclaw-2026-09-24-hardening.md):
-- [openclaw-2026-09-25-full-session-fix](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-openclaw/memory/openclaw-2026-09-25-full-session-fix.md):
-- [openclaw-2026-09-25-whatsapp-config-rollback](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-openclaw/memory/openclaw-2026-09-25-whatsapp-config-rollback.md):
-- [openclaw-disk-full-recovery-2026-09-24](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-openclaw/memory/openclaw-disk-full-recovery-2026-09-24.md):
-- [openclaw-vps-status-2026-09-23](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-openclaw/memory/openclaw-vps-status-2026-09-23.md):
 - [MEMORY](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-openclaw/memory/MEMORY.md):
-- [Opus 5-stop-hook-guard](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-openclaw/memory/Opus 5-stop-hook-guard.md):
+- [apiKey-rotation-procedure](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-openclaw/memory/apiKey-rotation-procedure.md):
+- [container-restart-loop-cause](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-openclaw/memory/container-restart-loop-cause.md):
+- [docker-iptables-flush-dns](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-openclaw/memory/docker-iptables-flush-dns.md):
+- [fail2ban-active](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-openclaw/memory/fail2ban-active.md):
+- [openclaw-state-migration](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-openclaw/memory/openclaw-state-migration.md):
+- [openclaw-tunnel-script](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-openclaw/memory/openclaw-tunnel-script.md):
+- [provider-avello-openclaw](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-openclaw/memory/provider-avello-openclaw.md):
+- [skill-avello-openclaw](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-openclaw/memory/skill-avello-openclaw.md):
+- [sshd-shell-bug](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-openclaw/memory/sshd-shell-bug.md):
 
 ## Routines
 - (none)

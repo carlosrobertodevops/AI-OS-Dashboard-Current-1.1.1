@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T22:18:31.238052+00:00",
+  "generated": "2026-12-04T10:23:53.527424+00:00",
   "areas": [
     "Projetos"
   ],
@@ -7918,6 +7918,28 @@
       "layer": "memory",
       "area": "Projetos",
       "path": "Projetos/ai-os-maps/AI-OS-Dashboard-Current-1.1.1/.claude/memory/build-pipeline.md",
+      "note": "Local UTF-8 text. Open to read.",
+      "day": "2026-12-03",
+      "deg": 1
+    },
+    {
+      "id": "file:Projetos/ai-os-maps/AI-OS-Dashboard-Current-1.1.1/.claude/memory/commands.md",
+      "label": "Commands",
+      "kind": "note",
+      "layer": "memory",
+      "area": "Projetos",
+      "path": "Projetos/ai-os-maps/AI-OS-Dashboard-Current-1.1.1/.claude/memory/commands.md",
+      "note": "Local UTF-8 text. Open to read.",
+      "day": "2026-12-03",
+      "deg": 1
+    },
+    {
+      "id": "file:Projetos/ai-os-maps/AI-OS-Dashboard-Current-1.1.1/.claude/memory/gotchas.md",
+      "label": "Gotchas",
+      "kind": "note",
+      "layer": "memory",
+      "area": "Projetos",
+      "path": "Projetos/ai-os-maps/AI-OS-Dashboard-Current-1.1.1/.claude/memory/gotchas.md",
       "note": "Local UTF-8 text. Open to read.",
       "day": "2026-12-03",
       "deg": 1
@@ -22001,28 +22023,6 @@
       "note": "Local UTF-8 text. Open to read.",
       "day": "2026-12-03",
       "deg": 1
-    },
-    {
-      "id": "file:Projetos/ai-os-maps/AI-OS-Light/.delta/worktrees/5511cj31qaqa/AI-OS-Light/fresh/data/sample/files/learning/002-launch-plan.md",
-      "label": "002 Launch Plan",
-      "kind": "note",
-      "layer": "memory",
-      "area": "Projetos",
-      "path": "Projetos/ai-os-maps/AI-OS-Light/.delta/worktrees/5511cj31qaqa/AI-OS-Light/fresh/data/sample/files/learning/002-launch-plan.md",
-      "note": "Local UTF-8 text. Open to read.",
-      "day": "2026-12-03",
-      "deg": 1
-    },
-    {
-      "id": "file:Projetos/ai-os-maps/AI-OS-Light/.delta/worktrees/5511cj31qaqa/AI-OS-Light/fresh/data/sample/files/learning/003-working-notes.md",
-      "label": "003 Working Notes",
-      "kind": "note",
-      "layer": "memory",
-      "area": "Projetos",
-      "path": "Projetos/ai-os-maps/AI-OS-Light/.delta/worktrees/5511cj31qaqa/AI-OS-Light/fresh/data/sample/files/learning/003-working-notes.md",
-      "note": "Local UTF-8 text. Open to read.",
-      "day": "2026-12-03",
-      "deg": 1
     }
   ],
   "links": [
@@ -25619,6 +25619,16 @@
     {
       "s": "area:Projetos",
       "t": "file:Projetos/ai-os-maps/AI-OS-Dashboard-Current-1.1.1/.claude/memory/build-pipeline.md",
+      "k": "file"
+    },
+    {
+      "s": "area:Projetos",
+      "t": "file:Projetos/ai-os-maps/AI-OS-Dashboard-Current-1.1.1/.claude/memory/commands.md",
+      "k": "file"
+    },
+    {
+      "s": "area:Projetos",
+      "t": "file:Projetos/ai-os-maps/AI-OS-Dashboard-Current-1.1.1/.claude/memory/gotchas.md",
       "k": "file"
     },
     {
@@ -32019,16 +32029,6 @@
     {
       "s": "area:Projetos",
       "t": "file:Projetos/ai-os-maps/AI-OS-Light/.delta/worktrees/5511cj31qaqa/AI-OS-Light/fresh/data/sample/files/learning/001-overview.md",
-      "k": "file"
-    },
-    {
-      "s": "area:Projetos",
-      "t": "file:Projetos/ai-os-maps/AI-OS-Light/.delta/worktrees/5511cj31qaqa/AI-OS-Light/fresh/data/sample/files/learning/002-launch-plan.md",
-      "k": "file"
-    },
-    {
-      "s": "area:Projetos",
-      "t": "file:Projetos/ai-os-maps/AI-OS-Light/.delta/worktrees/5511cj31qaqa/AI-OS-Light/fresh/data/sample/files/learning/003-working-notes.md",
       "k": "file"
     }
   ],

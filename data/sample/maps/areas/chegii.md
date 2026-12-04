@@ -1,18 +1,18 @@
 # Chegii
 
 ## Projects
-- [Toast duplicado de Membros](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod--delta-worktrees-dg0ce03be0v4-sicorc-chegii/112c142b-5fb2-40e2-9b6f-8843ec3b2e76.jsonl):
-- [Deploy_sspal webhook timeout](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod--delta-worktrees-zkdepzrew33w-sicorc-chegii/85c970d9-6a85-4f3a-9d04-346903e949a4.jsonl):
-- [Webhook do deploy_sspal](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod--delta-worktrees-zkdepzrew33w-sicorc-chegii/768a172f-3b8d-4bb2-b6ac-4ff424c51cec.jsonl):
-- [build_web e chave Server Actions](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod--delta-worktrees-zkdepzrew33w-sicorc-chegii/276dd7cd-9c61-4fae-8227-4aee03139410.jsonl):
-- [Build_web no GitLab CI](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod--delta-worktrees-zkdepzrew33w-sicorc-chegii/dbff69cf-9d95-4e14-8fe3-8a0308d8318c.jsonl):
-- [Problemas de endereços por membro](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod--delta-worktrees-3s66vhcx94jc-sicorc-chegii/d12002a2-f010-446a-9373-d0ab15211668.jsonl):
-- [Vínculo de endereços por membro](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod--delta-worktrees-3s66vhcx94jc-sicorc-chegii/8b0293e4-f6d0-43b8-a0d1-0d3ca70726d2.jsonl):
-- [Serviço SICORC em localhost:3000](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod--delta-worktrees-1k9r18dsa47k-sicorc-chegii/11da1452-e402-442d-a9f6-eef1b5b87fd2.jsonl):
+- [Contagem de endereços](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod--delta-worktrees-9e4jszsmm2sq-sicorc-chegii/8ab88961-434c-4783-b94a-9442e3e39877.jsonl):
+- [Quantidade de endereços](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod--delta-worktrees-9e4jszsmm2sq-sicorc-chegii/e8f3b19f-a51f-4c8b-a807-6fc3695393b7.jsonl):
+- [Deploy do SICORC no Easypanel](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod--delta-worktrees-ya7kvmzwkjqt-sicorc-chegii/6bb9f3da-ed59-4cb6-a72a-2f37f30a688a.jsonl):
+- [Erro na VM SSPAL](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Library-Application-Support-Delta-worktrees-27bn844pdetq-sicorc-chegii/f6f351e5-b14c-4175-aabc-f28fd44c11bd.jsonl):
+- [Ajustes do Recon Facial](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod--delta-worktrees-jvd8gd7mtq3p-sicorc-chegii/91d51d08-f586-4f46-81b0-4c6ca957100d.jsonl):
+- [Redirecionamento da página inicial](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod--delta-worktrees-f9abhr2ve50t-sicorc-chegii/29c400fa-bac0-4a47-9d9f-0785b786a401.jsonl):
+- [Pipelines .gitlab-ci.yml e .gitlab-easypanel-ci.yml](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod--delta-worktrees-zkdepzrew33w-sicorc-chegii/9cb35710-afa2-4d95-886e-d5a3ed835fa1.jsonl):
+- [Faces não indexadas no Local/Dev](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod--delta-worktrees-jvd8gd7mtq3p-sicorc-chegii/c8a54fda-0d12-4ad8-aba4-a4f600cb05df.jsonl):
 
 ## State
-- Last session: 2026-12-01
-- Sessions recorded: 29
+- Last session: 2026-12-02
+- Sessions recorded: 50
 
 ## Skills
 - [autoplan](/Users/carlosroberto/.claude/skills/autoplan/SKILL.md):
@@ -23,16 +23,16 @@
 - [canary](/Users/carlosroberto/.claude/skills/canary/SKILL.md):
 
 ## Memory
+- [MEMORY](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii/memory/MEMORY.md):
+- [deploy-environments](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii/memory/deploy-environments.md):
+- [dev-local-then-prod](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii/memory/dev-local-then-prod.md):
+- [easypanel-sspal-prod](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii/memory/easypanel-sspal-prod.md):
+- [gitlab-easypanel-mapping](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii/memory/gitlab-easypanel-mapping.md):
+- [map-marker-data-flow](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii/memory/map-marker-data-flow.md):
+- [map-popup-card-pattern](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii/memory/map-popup-card-pattern.md):
+- [never-toggle-features-unsolicited](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii/memory/never-toggle-features-unsolicited.md):
 - [MEMORY](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sigec-chegii/memory/MEMORY.md):
-- [admin-table-pattern-sicorc](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sigec-chegii/memory/admin-table-pattern-sicorc.md):
-- [cadastro-dialog-lookup-buttons-pg-error](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sigec-chegii/memory/cadastro-dialog-lookup-buttons-pg-error.md):
-- [cascade-soft-delete-extracao](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sigec-chegii/memory/cascade-soft-delete-extracao.md):
-- [consolidar-modulos-audio](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sigec-chegii/memory/consolidar-modulos-audio.md):
-- [docker-compose-local-only](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sigec-chegii/memory/docker-compose-local-only.md):
-- [easypanel-deploy-ops](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sigec-chegii/memory/easypanel-deploy-ops.md):
-- [email-fanout-devprod](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sigec-chegii/memory/email-fanout-devprod.md):
-- [env-files-current](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sigec-chegii/memory/env-files-current.md):
-- [gestao-cadastro-dialog-fixes-2026-09](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sigec-chegii/memory/gestao-cadastro-dialog-fixes-2026-09.md):
+- [deploy-prod-hetzner-mig-2026-09-17](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sigec-chegii/memory/deploy-prod-hetzner-mig-2026-09-17.md):
 
 ## Routines
 - Sessions are the record of work in this area.
