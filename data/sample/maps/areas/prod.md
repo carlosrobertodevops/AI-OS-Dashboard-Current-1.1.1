@@ -1,18 +1,18 @@
 # Prod
 
 ## Projects
-- [The command below was run directly in Claude Code,](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/ede7f8a2-1a10-43c3-906b-a8a682116192.jsonl):
-- [The command below was run directly in Claude Code,](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/e6790339-5a2f-4e0b-b586-70256bbec653.jsonl):
-- [The command below was run directly in Claude Code,](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/df22b147-854c-4526-b5f6-928eed3f20ef.jsonl):
-- [Commit de ontem](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/2b9eff88-4510-4b55-8620-5605fde736ab.jsonl):
-- [The command below was run directly in Claude Code,](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/61856cb3-6063-4474-9018-669cc88892a2.jsonl):
-- [Hermes desktop The Device](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/8fdda14c-2462-4427-a8ef-7a740184aef7.jsonl):
-- [Delta e API Avello AI](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/ff717b88-c6c8-46c8-8166-2476beb649b9.jsonl):
-- [Comboboxes do diálogo Editar Membros](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/2ad562f8-0e02-4615-9bf1-4848affe0855.jsonl):
+- [reset-git-branch](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/4ed3e572-2f91-4ba8-b72b-ce2acb158fe8.jsonl):
+- [reset-branch-to-commit](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/5fd71585-e6ea-4c25-b84f-bbed903141fa.jsonl):
+- [Modelo Mythos 5.2](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/55bf4379-5acb-4395-93e2-495c6ed21b72.jsonl):
+- [add-missing-branch-files](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/7119963b-ed7f-4ae2-ac2d-2e36f8b05d9c.jsonl):
+- [restore-git-branch](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/b25193c5-f96c-4252-8ae8-a4d22fd4b911.jsonl):
+- [The command below was run directly in Claude Code,](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/7015e750-7489-4cd3-97c4-9d9fb3134062.jsonl):
+- [Push do banco sicorc-chegii-prod](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/a1f85e82-86bd-4f69-b9f8-7c6c1ae1f730.jsonl):
+- [install-claude-mem-plugin](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/17c474b8-62b8-431b-be66-d9eacbe7a407.jsonl):
 
 ## State
-- Last session: 2026-12-04
-- Sessions recorded: 26
+- Last session: 2026-12-06
+- Sessions recorded: 24
 
 ## Skills
 - [autoplan](/Users/carlosroberto/.claude/skills/autoplan/SKILL.md):
@@ -23,16 +23,16 @@
 - [canary](/Users/carlosroberto/.claude/skills/canary/SKILL.md):
 
 ## Memory
+- [MEMORY](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projects-fullstack-chegii-sicorc-chegii-prod/memory/MEMORY.md):
+- [sicorc-no-version-revert](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projects-fullstack-chegii-sicorc-chegii-prod/memory/sicorc-no-version-revert.md):
+- [12-patterns-audit-2026-09-05](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/memory/12-patterns-audit-2026-09-05.md):
+- [2026-09-07-session-no-fixes](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/memory/2026-09-07-session-no-fixes.md):
 - [MEMORY](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/memory/MEMORY.md):
-- [address-complemento-roundtrip](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/memory/address-complemento-roundtrip.md):
-- [admin-search-via-view-pesquisa](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/memory/admin-search-via-view-pesquisa.md):
-- [axiomas-hierarquicos-distribuicao-territorial](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/memory/axiomas-hierarquicos-distribuicao-territorial.md):
-- [branch-chegii-prod-alteracoes-diretas](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/memory/branch-chegii-prod-alteracoes-diretas.md):
-- [branch-chegii-prod-sem-worktree](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/memory/branch-chegii-prod-sem-worktree.md):
-- [cache-dashboard-bairros-ruas-v37](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/memory/cache-dashboard-bairros-ruas-v37.md):
-- [carto-api-key-build-time](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/memory/carto-api-key-build-time.md):
-- [carto-build-arg-bundle](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/memory/carto-build-arg-bundle.md):
-- [cicd-changes-filter-build-api](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/memory/cicd-changes-filter-build-api.md):
+- [ai-os-av-grafo-sessao-2026-12-06](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/memory/ai-os-av-grafo-sessao-2026-12-06.md):
+- [anti-ban-ssh-consolidation](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/memory/anti-ban-ssh-consolidation.md):
+- [av-graph-av-overload-ambiguity](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/memory/av-graph-av-overload-ambiguity.md):
+- [base64-pipe-method](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/memory/base64-pipe-method.md):
+- [bun-test-mock-isolation-and-happy-dom-2026-10-09](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-fullstack-chegii-sicorc-chegii-prod/memory/bun-test-mock-isolation-and-happy-dom-2026-10-09.md):
 
 ## Routines
 - Sessions are the record of work in this area.

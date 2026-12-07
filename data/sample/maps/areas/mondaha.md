@@ -24,7 +24,7 @@
 - [project_phase_workflow](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Projetos-mondaha-mondaha/memory/project_phase_workflow.md):
 - [project_roadmap_state](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Projetos-mondaha-mondaha/memory/project_roadmap_state.md):
 - [MEMORY](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-mondaha-mondaha/memory/MEMORY.md):
-- [audit-docs-2026-07-02](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-mondaha-mondaha/memory/audit-docs-2026-07-02.md):
+- [always-5-subagents](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-mondaha-mondaha/memory/always-5-subagents.md):
 
 ## Routines
 - (none)

@@ -1,7 +1,7 @@
 {
-  "gate_start": "2026-09-05",
-  "gate_end": "2026-12-04",
-  "review": "2026-12-18",
+  "gate_start": "2026-09-08",
+  "gate_end": "2026-12-07",
+  "review": "2026-12-21",
   "target": "Claude Fable 5.2 Code activity",
   "clocks": [
     [
@@ -14,29 +14,30 @@
     ]
   ],
   "focus": {
-    "updated": "2026-12-04",
-    "primary": "The command below was run directly in Claude Code, not sent",
-    "start": "2026-12-04",
-    "duration": "239 min",
-    "summary": "The command below was run directly in Claude Code, not sent to you as a request, and its output goes straight to the user. It's recorded here as context for later messages.",
+    "updated": "2026-12-07",
+    "primary": "Erro de hidratação em Experience",
+    "start": "2026-12-07",
+    "duration": "46 min",
+    "summary": "Corrija isso e [Image #2] em nosso Projeto atual.",
     "waiting": "Nothing is blocked.",
-    "next": "Open Prod in the graph and continue the last session.",
-    "secondary": "Resume Prod: The command below was run directly in Claude Code, not sent to you as a request, and its o",
+    "next": "Open Carlosrobertophd in the graph and continue the last session.",
+    "secondary": "Resume Carlosrobertophd: Corrija isso e [Image #2] em nosso Projeto atual.",
     "completed": [
-      "83 sessions indexed",
-      "10 project areas mapped",
-      "154 skills catalogued",
-      "132 memory files linked"
+      "92 sessions indexed",
+      "15 project areas mapped",
+      "115 skills catalogued",
+      "250 memory files linked"
     ],
     "views": "Real Claude Fable 5.2 Code data",
     "review": "2026-11-30",
     "note": "Live snapshot of local Claude Fable 5.2 Code activity.",
-    "progress_label": "83 sessions · 10 projects",
-    "progress_detail": "303 prompts, 154 skills, 0 plans, 132 memory files.",
+    "progress_label": "92 sessions · 15 projects",
+    "progress_detail": "324 prompts, 115 skills, 23 plans, 250 memory files.",
     "prep_heading": "Latest session",
     "wait_heading": "Nothing blocking",
     "created": "2026-09-29",
-    "next_label": "Continue in Prod"
+    "next_label": "Continue in Carlosrobertophd"
   },
+  "gate_configured": false,
   "local_tz": "America/Maceio"
 }

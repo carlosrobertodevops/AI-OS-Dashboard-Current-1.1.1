@@ -1,11 +1,12 @@
 # Carlosrobertophd
 
 ## Projects
+- [Erro de hidratação em Experience](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-pessoal-carlosrobertophd/353383c2-596e-4aec-8f85-11b99cd3b8a0.jsonl):
 - [Landing page Carlos Roberto](/Users/carlosroberto/.claude/projects/-Users-carlosroberto-Workspace-Projetos-carlosrobertophd--delta-worktrees-4zh392ntwkfs-carlosrobertophd/3c975d91-5c74-474e-b618-b2fc98c99a59.jsonl):
 
 ## State
-- Last session: 2026-11-25
-- Sessions recorded: 1
+- Last session: 2026-12-07
+- Sessions recorded: 2
 
 ## Skills
 - [autoplan](/Users/carlosroberto/.claude/skills/autoplan/SKILL.md):

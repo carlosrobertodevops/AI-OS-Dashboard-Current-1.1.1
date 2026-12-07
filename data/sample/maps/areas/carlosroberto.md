@@ -1,12 +1,15 @@
 # Carlosroberto
 
 ## Projects
-- [App Warp nas imagens](/Users/carlosroberto/.claude/projects/-Users-carlosroberto/d4e494fe-9db1-4328-8615-256d443c76f6.jsonl):
-- [The command below was run directly in Claude Code,](/Users/carlosroberto/.claude/projects/-Users-carlosroberto/608917dc-807e-4cc6-9fae-4ba2c6b6a38c.jsonl):
+- [stop-agent-view](/Users/carlosroberto/.claude/projects/-Users-carlosroberto/5e83666f-07db-4323-b502-633ac4ad7f44.jsonl):
+- [Handy acessibilidade do macOS](/Users/carlosroberto/.claude/projects/-Users-carlosroberto/8b275b49-dd88-4a74-8150-4f2b38b76106.jsonl):
+- [Revise nosso código e veja se precisa de refatoram](/Users/carlosroberto/.claude/projects/-Users-carlosroberto/8376b421-4984-4ddf-a9fd-c69292b46a6a.jsonl):
+- [Ainda assim no meu Claude Code Terminal (CLI), min](/Users/carlosroberto/.claude/projects/-Users-carlosroberto/93f76639-e87a-46a5-a821-b395480089b2.jsonl):
+- [Corrija isso no meu claude-code no terminal, crede](/Users/carlosroberto/.claude/projects/-Users-carlosroberto/d6bcfde3-6528-4cc3-b9cd-ba9266cf9ff4.jsonl):
 
 ## State
-- Last session: 2026-12-04
-- Sessions recorded: 2
+- Last session: 2026-12-02
+- Sessions recorded: 5
 
 ## Skills
 - [autoplan](/Users/carlosroberto/.claude/skills/autoplan/SKILL.md):
@@ -17,8 +20,7 @@
 - [canary](/Users/carlosroberto/.claude/skills/canary/SKILL.md):
 
 ## Memory
-- [MEMORY](/Users/carlosroberto/.claude/projects/-Users-carlosroberto/memory/MEMORY.md):
-- [avello-gateway-models](/Users/carlosroberto/.claude/projects/-Users-carlosroberto/memory/avello-gateway-models.md):
+- (no memory files)
 
 ## Routines
 - Sessions are the record of work in this area.

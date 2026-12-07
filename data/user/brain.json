@@ -1,8 +1,6 @@
 {
   "generated": "2026-12-04T10:23:53.527424+00:00",
-  "areas": [
-    "Projetos"
-  ],
+  "areas": ["Projetos"],
   "nodes": [
     {
       "id": "root",
